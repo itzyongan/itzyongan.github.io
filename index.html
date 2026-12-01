@@ -54,6 +54,7 @@
       --inner: rgba(255,255,255,.65);
       --spring: transform .5s cubic-bezier(.34,1.56,.64,1), border-color .25s;
       --line: rgba(17,24,39,.1);
+      --pillbg: rgba(159,0,255,.11);
       color-scheme: light;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -69,6 +70,7 @@
       --glass-shadow: 0 10px 40px rgba(0,0,0,.45);
       --inner: rgba(255,255,255,.07);
       --line: rgba(255,255,255,.12);
+      --pillbg: rgba(255,255,255,.14);
       color-scheme: dark;
     }
 
@@ -271,18 +273,22 @@
     nav div a { position: relative; z-index: 1; }
     .pill {
       position: absolute;
+      z-index: 5;
       top: -7px;
       bottom: -7px;
       left: 0;
       width: 0;
       border-radius: 99px;
-      background: var(--glass);
+      background: var(--pillbg);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-edge), 0 4px 14px rgba(159,0,255,.18);
       opacity: 0;
       pointer-events: none;
       transition: left .5s cubic-bezier(.34,1.4,.64,1), width .5s cubic-bezier(.34,1.4,.64,1), opacity .25s;
     }
+    .pill.pop { animation: pillpop .55s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes pillpop { 40% { transform: scale(1.12); } }
+    @media (prefers-reduced-motion: reduce) { .pill.pop { animation: none; } }
 
     @media (hover: none) { .pill { display: none; } }
 
@@ -370,6 +376,7 @@
     .logo, nav div, .theme-btn, .menu-btn { pointer-events: auto; }
 
     .logo {
+      color: inherit; text-decoration: none; cursor: pointer;
       position: relative; isolation: isolate; justify-self: start;
       padding: 0 20px; line-height: 52px; border-radius: 99px; will-change: transform;
       transform: translateX(var(--lx, 0px));
@@ -385,7 +392,6 @@
       transform: translateX(var(--tx, 0px));
       transition: background .2s, opacity .7s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.32,.72,0,1), visibility 0s;
     }
-    .theme-btn:hover { background: var(--inner); }
     .theme-btn svg { grid-area: 1 / 1; width: 18px; height: 18px; transition: transform .5s cubic-bezier(.34,1.56,.64,1), opacity .25s; }
     .theme-btn .sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
     :root[data-theme="dark"] .theme-btn .sun { opacity: 1; transform: none; }
@@ -404,7 +410,7 @@
     nav.gone .menu-btn { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px) - 40px)); }
 
     @media (min-width: 641px) {
-      nav div { isolation: isolate; overflow: hidden; border-radius: 99px; white-space: nowrap; padding: 0 20px; height: 52px; line-height: 52px;
+      nav div { overflow: hidden; border-radius: 99px; white-space: nowrap; padding: 0 20px; height: 52px; line-height: 52px;
                 transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .85s cubic-bezier(.32,.72,0,1), visibility 0s; }
       nav div a:first-of-type { margin-left: 0; }
       nav.gone div { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px) - 40px)); pointer-events: none; visibility: hidden;
@@ -426,7 +432,7 @@
   <div class="wrap">
 
     <nav class="static">
-      <span class="logo">Yong An <b>Hong</b></span>
+      <a class="logo" href="/" aria-label="Yong An Hong, reload site">Yong An <b>Hong</b></a>
       <div id="nav-links">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
@@ -716,6 +722,13 @@
 
       const themeBtn = nav.querySelector('.theme-btn');
       const metaTheme = document.querySelector('meta[name="theme-color"]');
+      nav.querySelector('.logo').addEventListener('click', (e) => {
+        e.preventDefault();
+        try { history.scrollRestoration = 'manual'; } catch (err) {}
+        scrollTo(0, 0);
+        location.reload();
+      });
+
       themeBtn.addEventListener('click', () => {
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = next;
@@ -783,16 +796,50 @@
       const menu = document.querySelector('nav div');
       const pill = document.createElement('span');
       pill.className = 'pill';
-      menu.prepend(pill);
+      nav.append(pill); // sits at nav level so it can glide from the links onto the toggle
 
-      menu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('mouseenter', () => {
-          pill.style.left = (link.offsetLeft - 12) + 'px';
-          pill.style.width = (link.offsetWidth + 24) + 'px';
-          pill.style.opacity = 1;
-        });
+      let pillTarget = null, hideTimer;
+      const showPill = (el) => {
+        clearTimeout(hideTimer);
+        if (nav.classList.contains('gone')) return;
+        const n = nav.getBoundingClientRect(), r = el.getBoundingClientRect();
+        if (el === themeBtn || el === logoEl) {
+          pill.style.left = (r.left - n.left + 1) + 'px';
+          pill.style.width = (r.width - 2) + 'px';
+        } else {
+          pill.style.left = (r.left - n.left - 12) + 'px';
+          pill.style.width = (r.width + 24) + 'px';
+        }
+        pillTarget = el;
+        pill.style.opacity = 1;
+      };
+      const hidePill = () => { clearTimeout(hideTimer); pillTarget = null; pill.style.opacity = 0; };
+      const scheduleHide = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hidePill, 60); };
+
+      [logoEl, ...menu.querySelectorAll('a'), themeBtn].forEach((el) => {
+        el.addEventListener('mouseenter', () => showPill(el));
+        el.addEventListener('mouseleave', scheduleHide);
+        el.addEventListener('focus', () => { if (el.matches(':focus-visible')) showPill(el); });
+        el.addEventListener('blur', scheduleHide);
       });
-      menu.addEventListener('mouseleave', () => { pill.style.opacity = 0; });
+
+      // toggling the theme gives the pill a little pop so the two feel like one control
+      themeBtn.addEventListener('click', () => {
+        pill.classList.remove('pop');
+        void pill.offsetWidth;
+        pill.classList.add('pop');
+      });
+      pill.addEventListener('animationend', () => pill.classList.remove('pop'));
+
+      // logo and toggle slide when the nav joins/splits: hide, then re-seat the pill once they land
+      new MutationObserver(() => {
+        const t = pillTarget;
+        if (nav.classList.contains('gone')) return hidePill();
+        if (t === themeBtn || t === logoEl) {
+          hidePill();
+          setTimeout(() => { if (t.matches(':hover')) showPill(t); }, 950);
+        }
+      }).observe(nav, { attributes: true, attributeFilter: ['class'] });
 
             const blobs = [...document.querySelector('.bg').children];
       const depth = [-0.06, 0.05, -0.04];

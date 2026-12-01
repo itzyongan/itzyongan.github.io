@@ -433,7 +433,12 @@
       nav .theme-btn::before, nav .menu-btn::before { opacity: 0; transition: opacity .25s ease .65s; }
       nav.split .theme-btn::before, nav.split .menu-btn::before { opacity: 1; transition: opacity .2s ease 0s; }
     }
-  </style>
+      /* mobile nav bar changes state instantly (no animation) */
+    @media (max-width: 640px) {
+      nav::before, .logo, .theme-btn, .menu-btn,
+      .logo::before, .theme-btn::before, .menu-btn::before { transition: none !important; }
+    }
+</style>
 </head>
 
 <body>
@@ -741,9 +746,9 @@
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       nav.querySelector('.logo').addEventListener('click', (e) => {
         e.preventDefault();
-        try { history.scrollRestoration = 'manual'; } catch (err) {}
-        scrollTo(0, 0);
-        location.reload();
+        setMenu(false);
+        lockNav(); // keep the nav in place while the page scrolls up
+        scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       themeBtn.addEventListener('click', () => {

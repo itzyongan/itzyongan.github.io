@@ -421,7 +421,14 @@
                    transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.32,.72,0,1), visibility 0s; }
     }
 
-  </style>
+      /* mobile: no nav animation at all */
+    @media (max-width: 640px) {
+      nav, nav *, nav::before, nav::after, nav *::before, nav *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+</style>
 </head>
 
 <body>
@@ -752,13 +759,8 @@
           set('--pl', logoEl.offsetLeft + parseFloat(nav.style.getPropertyValue('--lx')));
           set('--pr', nav.offsetWidth - (themeBtn.offsetLeft + themeBtn.offsetWidth + parseFloat(nav.style.getPropertyValue('--tx'))));
         } else {
-          // mobile: joined bar sits inset from the screen edges; on scroll the pieces travel outward to the edges
-          const d = 16;
-          set('--lx', d - logoEl.offsetLeft);
-          set('--tx', -d);
-          set('--mx', -d);
-          set('--pl', d);
-          set('--pr', d);
+          // mobile: no movement. Name left, toggle + menu right, full-width bar
+          ['--lx', '--tx', '--mx', '--pl', '--pr'].forEach((k) => set(k, 0));
         }
       }
       const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove('static')));

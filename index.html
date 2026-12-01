@@ -286,9 +286,6 @@
       pointer-events: none;
       transition: left .5s cubic-bezier(.34,1.4,.64,1), width .5s cubic-bezier(.34,1.4,.64,1), opacity .25s;
     }
-    .pill.pop { animation: pillpop .55s cubic-bezier(.34,1.56,.64,1); }
-    @keyframes pillpop { 40% { transform: scale(1.12); } }
-    @media (prefers-reduced-motion: reduce) { .pill.pop { animation: none; } }
 
     @media (hover: none) { .pill { display: none; } }
 
@@ -392,6 +389,7 @@
       transform: translateX(var(--tx, 0px));
       transition: background .2s, opacity .7s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.32,.72,0,1), visibility 0s;
     }
+    .theme-btn:hover { background: var(--inner); }
     .theme-btn svg { grid-area: 1 / 1; width: 18px; height: 18px; transition: transform .5s cubic-bezier(.34,1.56,.64,1), opacity .25s; }
     .theme-btn .sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
     :root[data-theme="dark"] .theme-btn .sun { opacity: 1; transform: none; }
@@ -424,6 +422,17 @@
                    transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.32,.72,0,1), visibility 0s; }
     }
 
+    /* ===== Mobile: the full-width bar shrinks to the name while the toggle and menu glass fade in (no sliding, no cross-fade of full bars) ===== */
+    @media (max-width: 640px) {
+      nav::before { left: 0; right: 0; opacity: 1; transform: none;
+        transition: right .9s cubic-bezier(.32,.72,0,1), transform .9s cubic-bezier(.32,.72,0,1), opacity .15s ease, visibility 0s; }
+      nav.split::before { left: 0; right: var(--mr, 0px); opacity: 1; }
+      nav.gone::before { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px) - 40px)); visibility: hidden;
+        transition: transform .8s cubic-bezier(.45,0,.2,1), visibility 0s .8s; }
+      nav .logo::before, nav.split .logo::before { opacity: 0; }
+      nav .theme-btn::before, nav .menu-btn::before { opacity: 0; transition: opacity .25s ease .65s; }
+      nav.split .theme-btn::before, nav.split .menu-btn::before { opacity: 1; transition: opacity .2s ease 0s; }
+    }
   </style>
 </head>
 
@@ -661,7 +670,7 @@
 
       let state = 'joined', anchor = 0, lastY = scrollY;
       let rejoinTimer, landedAt = 0;   // landedAt: when the nav finishes sliding back down after being hidden
-      const HIDE_AFTER = 60;   // px of extra scrolling down before the logo and toggle hide
+      let gestureOpen = false, gestureTimer;
       // Nav link click: keep the nav visible while the smooth scroll runs
       let navLock = false, lockTimer;
       function unlockNav() {
@@ -708,14 +717,22 @@
           return;
         }
         clearTimeout(rejoinTimer);
+        // one scroll gesture = one step: events within 200 ms of each other count as the same scroll
+        const closeGesture = () => { gestureOpen = false; };
+        if (gestureOpen) { clearTimeout(gestureTimer); gestureTimer = setTimeout(closeGesture, 200); }
         const dy = y - lastY;
         if (Math.abs(dy) < 6) return;
+        if (gestureOpen) { lastY = y; return; }
+        gestureOpen = true;
+        clearTimeout(gestureTimer);
+        gestureTimer = setTimeout(closeGesture, 200);
         if (dy > 0) {
+          // scrolling down: first scroll splits the nav, the next one hides it
           if (state === 'joined') { setState('split'); anchor = y; }
-          else if (state === 'split' && y - anchor > HIDE_AFTER) setState('gone');
-        } else {
-          if (state === 'gone') { setState('split'); anchor = y; landedAt = performance.now() + 650; }
-          else anchor = Math.min(anchor, y);
+          else if (state === 'split') setState('gone');
+        } else if (state === 'gone') {
+          // scrolling up only ever shows the nav; it never hides it
+          setState('split'); anchor = y; landedAt = performance.now() + 650;
         }
         lastY = y;
       }, { passive: true });
@@ -747,13 +764,9 @@
           set('--pl', logoEl.offsetLeft + parseFloat(nav.style.getPropertyValue('--lx')));
           set('--pr', nav.offsetWidth - (themeBtn.offsetLeft + themeBtn.offsetWidth + parseFloat(nav.style.getPropertyValue('--tx'))));
         } else {
-          const total = logoEl.offsetWidth + themeBtn.offsetWidth + menuBtn.offsetWidth;
-          const start = (nav.offsetWidth - total) / 2;
-          set('--lx', start - logoEl.offsetLeft);
-          set('--tx', start + logoEl.offsetWidth - themeBtn.offsetLeft);
-          set('--mx', start + logoEl.offsetWidth + themeBtn.offsetWidth - menuBtn.offsetLeft);
-          set('--pl', start);
-          set('--pr', nav.offsetWidth - start - total);
+          // mobile: nothing slides. Name left, toggle + menu right. The bar's right edge retracts to the name on scroll.
+          ['--lx', '--tx', '--mx', '--pl', '--pr'].forEach((k) => set(k, 0));
+          set('--mr', nav.offsetWidth - (logoEl.offsetLeft + logoEl.offsetWidth));
         }
       }
       const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove('static')));
@@ -798,48 +811,27 @@
       pill.className = 'pill';
       nav.append(pill); // sits at nav level so it can glide from the links onto the toggle
 
-      let pillTarget = null, hideTimer;
+      let hideTimer;
       const showPill = (el) => {
         clearTimeout(hideTimer);
         if (nav.classList.contains('gone')) return;
         const n = nav.getBoundingClientRect(), r = el.getBoundingClientRect();
-        if (el === themeBtn || el === logoEl) {
-          pill.style.left = (r.left - n.left + 1) + 'px';
-          pill.style.width = (r.width - 2) + 'px';
-        } else {
-          pill.style.left = (r.left - n.left - 12) + 'px';
-          pill.style.width = (r.width + 24) + 'px';
-        }
-        pillTarget = el;
+        pill.style.left = (r.left - n.left - 12) + 'px';
+        pill.style.width = (r.width + 24) + 'px';
         pill.style.opacity = 1;
       };
-      const hidePill = () => { clearTimeout(hideTimer); pillTarget = null; pill.style.opacity = 0; };
+      const hidePill = () => { clearTimeout(hideTimer); pill.style.opacity = 0; };
       const scheduleHide = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hidePill, 60); };
 
-      [logoEl, ...menu.querySelectorAll('a'), themeBtn].forEach((el) => {
+      menu.querySelectorAll('a').forEach((el) => {
         el.addEventListener('mouseenter', () => showPill(el));
         el.addEventListener('mouseleave', scheduleHide);
         el.addEventListener('focus', () => { if (el.matches(':focus-visible')) showPill(el); });
         el.addEventListener('blur', scheduleHide);
       });
 
-      // toggling the theme gives the pill a little pop so the two feel like one control
-      themeBtn.addEventListener('click', () => {
-        pill.classList.remove('pop');
-        void pill.offsetWidth;
-        pill.classList.add('pop');
-      });
-      pill.addEventListener('animationend', () => pill.classList.remove('pop'));
-
-      // logo and toggle slide when the nav joins/splits: hide, then re-seat the pill once they land
-      new MutationObserver(() => {
-        const t = pillTarget;
-        if (nav.classList.contains('gone')) return hidePill();
-        if (t === themeBtn || t === logoEl) {
-          hidePill();
-          setTimeout(() => { if (t.matches(':hover')) showPill(t); }, 950);
-        }
-      }).observe(nav, { attributes: true, attributeFilter: ['class'] });
+      new MutationObserver(() => { if (nav.classList.contains('gone')) hidePill(); })
+        .observe(nav, { attributes: true, attributeFilter: ['class'] });
 
             const blobs = [...document.querySelector('.bg').children];
       const depth = [-0.06, 0.05, -0.04];

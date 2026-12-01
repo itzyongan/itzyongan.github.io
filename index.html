@@ -422,28 +422,7 @@
                    transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.32,.72,0,1), visibility 0s; }
     }
 
-    /* ===== Mobile: the full-width bar shrinks to the name while the toggle and menu glass fade in (no sliding, no cross-fade of full bars) ===== */
-    @media (max-width: 640px) {
-      nav::before { left: 0; right: 0; opacity: 1; transform: none;
-        transition: transform .9s cubic-bezier(.32,.72,0,1), visibility 0s; }
-      nav.split::before { left: 0; right: var(--mr, 0px); opacity: 1; }
-      nav.gone::before { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px) - 40px)); visibility: hidden;
-        transition: transform .8s cubic-bezier(.45,0,.2,1), visibility 0s .8s; }
-      nav .logo::before, nav.split .logo::before { opacity: 0; }
-      nav .theme-btn::before, nav .menu-btn::before { opacity: 0; transition: none; }
-      nav.split .theme-btn::before, nav.split .menu-btn::before { opacity: 1; transition: none; }
-    }
-      /* mobile: glass swaps instantly (animating blurred layers flickers); motion comes from a transform-only settle + the hide slide */
-    @media (max-width: 640px) {
-      .logo::before, .theme-btn::before, .menu-btn::before { transition: none !important; }
-      nav.pop::before, nav.pop .logo, nav.pop .theme-btn, nav.pop .menu-btn {
-        animation: navsettle .5s cubic-bezier(.34,1.56,.64,1);
-      }
-      nav.pop::before { transform-origin: left center; }
-    }
-    @keyframes navsettle { from { scale: .93; } to { scale: 1; } }
-    @media (prefers-reduced-motion: reduce) { nav.pop::before, nav.pop .logo, nav.pop .theme-btn, nav.pop .menu-btn { animation: none !important; } }
-</style>
+  </style>
 </head>
 
 <body>
@@ -700,12 +679,7 @@
       addEventListener('keydown', (e) => { if (e.key !== 'Escape') unlockNav(); });
 
       function setState(next) {
-        const was = state;
         state = next;
-        if (!nav.classList.contains('static') && (was === 'joined') !== (next === 'joined') && innerWidth <= 640) {
-          nav.classList.remove('pop'); void nav.offsetWidth; nav.classList.add('pop');
-          clearTimeout(setState.t); setState.t = setTimeout(() => nav.classList.remove('pop'), 550);
-        }
         nav.classList.toggle('split', next !== 'joined');
         nav.classList.toggle('gone', next === 'gone');
         if (next === 'gone') setMenu(false);
@@ -779,9 +753,13 @@
           set('--pl', logoEl.offsetLeft + parseFloat(nav.style.getPropertyValue('--lx')));
           set('--pr', nav.offsetWidth - (themeBtn.offsetLeft + themeBtn.offsetWidth + parseFloat(nav.style.getPropertyValue('--tx'))));
         } else {
-          // mobile: nothing slides. Name left, toggle + menu right. The bar's right edge retracts to the name on scroll.
-          ['--lx', '--tx', '--mx', '--pl', '--pr'].forEach((k) => set(k, 0));
-          set('--mr', nav.offsetWidth - (logoEl.offsetLeft + logoEl.offsetWidth));
+          // mobile: joined bar sits inset from the screen edges; on scroll the pieces travel outward to the edges
+          const d = 16;
+          set('--lx', d - logoEl.offsetLeft);
+          set('--tx', -d);
+          set('--mx', -d);
+          set('--pl', d);
+          set('--pr', d);
         }
       }
       const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove('static')));

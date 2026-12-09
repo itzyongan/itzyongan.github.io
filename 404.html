@@ -23,21 +23,20 @@
     @font-face { font-family: "Netflix Sans"; font-weight: 700; font-display: swap; src: url(data:font/woff2;base64,d09GMk9UVE8AAAO0AAwAAAAABigAAANnAAIAQQAAAAAAAAAAAAAAAAAAAAAAAAAADYQVGhYbIBw2BmAAPAE2AiQDCgQGBYMoByAbTgVRlKxNF+KLg3iMa9SUpUQitU2tDvFu0790NzPSZQY8CZ7H/V7PTfKgAODaAaECVONPcghubp0tkRqzEcQaFSaf/3cuczyF1P4BsAJA1xxgLkfpgJ+fJlTA5PamfKfG8//e7vubjGSg450TWZBEXmAWlv/Ok6UDPnE23WgDnD4vTmziE3m+h7de/e0H76IwwW4UJhKVDqRUcmwYu+gB9lOYQiIVGxLMSCyDHZh60lceIHoki0xzTfxFimspxnHKtWlXbdITivWnYpPuzmxvDopSA569WHbbnau01ypQRUo3j9x6vo2zPnPq9OkzVkcI0xfrI9j0Darw6sgJRA4/H2nj0pHNuq5g3VF9RrdOdnbGdib/1ZPW0eqkqB26NwZY5smYL6Racw/0tkFs6NkY2ul2wUdBUCGIImL6X6QnD5XGzkrg2hOGjEn5duo/afs2GvRyN795xp9d2jldfwrXH3u/34T/TnyzJ449WU+FTa8NoXe+PaK9b5QKvGC3YNbpxbZNNJSHl800rHdx69t28Rn1sj+4HX2JkMDE960cibx4NPn4Mvxn+mn8iDsa31w+iji6PKhf49fi052V4ZWTXaKe04v2AX2Ed2ysX0q2gc5x806I/WUna2rWUhGbv6g5kd5LT/PT7zLLvHSx/Rikl4Cwxqbm4SJ9PxyUnhl0wwN29mBfl5+OdAWDxYW2odBOLrJF/T3FxXZyT3FJsr0GGSgGAEIoQggo1IwjO9Y2diIvBpAHgErwmfIob4Wfp9wExV2HDbYM5I4wuqsmkFVTp9QzPMAZdR6I82552ZiO0FNFoVYBNvDFi1bvpjIEsuQ1m0uB/sQHBKCGegS08wIKaFBNQSBbqRPCr4VqSPMDHOZfuFWONOAdK+aO3KQ9ZYv/hVp/A7wZeTIAX39fmJXL/wuKjI/QFABBR0XBqgB4BhGeofKXmRUniD+0CdIgsJ2C9AKgB7mkaDRNKqFbpLbTBWm0p5r0NGa245f6xRUcnIa4WZiYMSCJTjKQI0u2IhlAMwPGiLAYlAbUoXQyAIzSAxaMB8CMjCwIC4wx8MgAyhAEtM7xFPiegYeBWz8DvUVBB8z1AOUcCNrNwD21cKCda2ZwG/9EqUplmpQpbZTBoHSvtDc7CpWq1qhQoUNqPLb1iUIQymcTAAAA) format("woff2"); }
     :root { --bg: #eef3f4; --text: #111827; --accent: #8a1fe0; --p: #9F00FF; color-scheme: light; }
     :root[data-theme="dark"] { --bg: #0b0a12; --text: #f3eefc; --accent: #c07bff; color-scheme: dark; }
-    html { background: var(--bg); min-height: 100%; }
-    body { margin: 0; min-height: 100vh; min-height: 100dvh; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
     body {
       display: grid; place-items: center; text-align: center; overflow: hidden;
       background: var(--bg); color: var(--text);
       font: 400 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-    .bg { position: fixed; inset: -200px; overflow: hidden; pointer-events: none; }
+    .bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
     .bg i {
       position: absolute; border-radius: 50%; filter: blur(60px);
       will-change: transform; animation: drift 16s ease-in-out infinite alternate;
     }
-    .bg i:nth-child(1) { width: 300px; height: 300px; top: 120px; right: 160px; background: rgba(159,0,255,.28); }
-    .bg i:nth-child(2) { width: 260px; height: 260px; top: 50%; left: 120px; background: rgba(0,170,255,.20); animation-duration: 20s; }
-    .bg i:nth-child(3) { width: 280px; height: 280px; bottom: 100px; right: 30%; background: rgba(255,80,170,.18); animation-duration: 24s; }
+    .bg i:nth-child(1) { width: 300px; height: 300px; top: -80px; right: -40px; background: rgba(159,0,255,.28); }
+    .bg i:nth-child(2) { width: 260px; height: 260px; top: 40%; left: -80px; background: rgba(0,170,255,.20); animation-duration: 20s; }
+    .bg i:nth-child(3) { width: 280px; height: 280px; bottom: -100px; right: 14%; background: rgba(255,80,170,.18); animation-duration: 24s; }
     @keyframes drift {
       from { transform: scale(1) rotate(0deg); border-radius: 50%; }
       to { transform: scale(1.18) rotate(25deg); border-radius: 58% 42% 55% 45%; }

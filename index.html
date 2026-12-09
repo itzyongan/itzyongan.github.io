@@ -1,80 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Password Strength Checker</title>
 
+<script>
+  // Apply saved theme before paint (defaults to light)
+  try {
+    const t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+
 <style>
-  @font-face {
-    font-family: "Netflix Sans";
-    font-style: normal;
-    font-weight: 100;
-    font-display: swap;
-    src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Th.woff2") format("woff2");
+  @font-face { font-family: "Netflix Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Lt.woff2") format("woff2"); }
+  @font-face { font-family: "Netflix Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Rg.woff2") format("woff2"); }
+  @font-face { font-family: "Netflix Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Md.woff2") format("woff2"); }
+  @font-face { font-family: "Netflix Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Md.woff2") format("woff2"); }
+  @font-face { font-family: "Netflix Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Bd.woff2") format("woff2"); }
+
+  /* Light (default) */
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --text: #111111;
+    --surface: #ffffff;
+    --border: #e4e4e7;
+    --border-strong: #c4c4cc;
+    --focus-ring: rgba(0,0,0,.06);
+    --placeholder: #a1a1aa;
+    --icon: #71717a;
+    --icon-hover: #111111;
+    --icon-hover-bg: #f4f4f5;
+    --track: #ececef;
+    --idle: #d4d4d8;
+    --muted: #71717a;
+    --card-border: #e4e4e7;
+    --card-shadow: 0 1px 2px rgba(0,0,0,.04);
   }
 
-  @font-face {
-    font-family: "Netflix Sans";
-    font-style: normal;
-    font-weight: 300;
-    font-display: swap;
-    src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Lt.woff2") format("woff2");
+  /* Dark (original look) */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #000000;
+    --text: #ffffff;
+    --surface: #0c0c0c;
+    --border: #222222;
+    --border-strong: #444444;
+    --focus-ring: rgba(255,255,255,.05);
+    --placeholder: #555555;
+    --icon: #666666;
+    --icon-hover: #ffffff;
+    --icon-hover-bg: #1a1a1a;
+    --track: #161616;
+    --idle: #444444;
+    --muted: #777777;
+    --card-border: #252525;
+    --card-shadow: none;
   }
 
-  @font-face {
-    font-family: "Netflix Sans";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Rg.woff2") format("woff2");
-  }
-
-  @font-face {
-    font-family: "Netflix Sans";
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Md.woff2") format("woff2");
-  }
-
-  @font-face {
-    font-family: "Netflix Sans";
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-    src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Md.woff2") format("woff2");
-  }
-
-  @font-face {
-    font-family: "Netflix Sans";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Bd.woff2") format("woff2");
-  }
-
-  @font-face {
-    font-family: "Netflix Sans";
-    font-style: normal;
-    font-weight: 900;
-    font-display: swap;
-    src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Blk.woff2") format("woff2");
-  }
-
-  html, body { height: 100%; margin: 0; background: #000; }
+  html, body { height: 100%; margin: 0; background: var(--bg); }
 
   body {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-family: "Netflix Sans", sans-serif;
-    color: #fff;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    font-family: "Netflix Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+    transition: background .25s, color .25s;
   }
 
   h1, input, button, #label, #crack-time {
-    font-family: "Netflix Sans", sans-serif;
+    font-family: "Netflix Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
   h1 {
@@ -85,6 +87,35 @@
     text-align: center;
   }
 
+  /* Theme toggle, top right */
+  #theme-toggle {
+    position: fixed;
+    top: calc(16px + env(safe-area-inset-top, 0px));
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: var(--icon);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color .2s, background .2s, border-color .2s;
+  }
+  #theme-toggle:hover { color: var(--icon-hover); border-color: var(--border-strong); }
+  #theme-toggle:focus-visible, #toggle:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  #theme-toggle svg {
+    width: 20px; height: 20px;
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  /* Show the icon of the mode you'll switch to */
+  #theme-toggle .sun { display: none; }
+  :root[data-theme="dark"] #theme-toggle .sun { display: block; }
+  :root[data-theme="dark"] #theme-toggle .moon { display: none; }
+
   .field { position: relative; width: min(380px, 85vw); }
 
   input {
@@ -93,16 +124,17 @@
     padding: 16px 52px 16px 18px;
     font-size: 17px;
     font-weight: 400;
-    color: #fff;
-    background: #0c0c0c;
-    border: 1px solid #222;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 14px;
     outline: none;
-    transition: border-color .2s, box-shadow .2s;
+    box-shadow: var(--card-shadow);
+    transition: border-color .2s, box-shadow .2s, background .25s, color .25s;
   }
 
-  input::placeholder { color: #555; }
-  input:focus { border-color: #444; box-shadow: 0 0 0 4px rgba(255,255,255,.05); }
+  input::placeholder { color: var(--placeholder); }
+  input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--focus-ring); }
 
   #toggle {
     position: absolute;
@@ -114,7 +146,7 @@
     display: grid;
     place-items: center;
     padding: 0;
-    color: #666;
+    color: var(--icon);
     background: none;
     border: 0;
     border-radius: 10px;
@@ -122,16 +154,12 @@
     transition: color .2s, background .2s;
   }
 
-  #toggle:hover { color: #fff; background: #1a1a1a; }
+  #toggle:hover { color: var(--icon-hover); background: var(--icon-hover-bg); }
 
   #toggle svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    width: 20px; height: 20px;
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
   }
 
   #toggle .off { display: none; }
@@ -142,15 +170,16 @@
     width: min(380px, 85vw);
     height: 4px;
     margin-top: 14px;
-    background: #161616;
+    background: var(--track);
     border-radius: 4px;
     overflow: hidden;
+    transition: background .25s;
   }
 
   #fill {
     height: 100%;
     width: 0;
-    background: #444;
+    background: var(--idle);
     border-radius: 4px;
     transition: width .25s ease, background .25s ease;
   }
@@ -160,7 +189,7 @@
     height: 20px;
     font-size: 14px;
     font-weight: 400;
-    color: #777;
+    color: var(--muted);
     letter-spacing: .01em;
   }
 
@@ -170,33 +199,45 @@
     box-sizing: border-box;
     margin-top: 18px;
     padding: 17px 20px;
-    background: #0c0c0c;
-    border: 1px solid #252525;
+    background: var(--surface);
+    border: 1px solid var(--card-border);
     border-radius: 14px;
+    box-shadow: var(--card-shadow);
     text-align: center;
-    color: #fff;
+    color: var(--text);
     font-size: 23px;
     font-weight: 700;
     line-height: 1.4;
     letter-spacing: -0.5px;
     overflow-wrap: anywhere;
-    transition: border-color .25s, color .25s;
+    transition: border-color .25s, color .25s, background .25s;
   }
 
   #crack-time::before {
     content: "◷  ESTIMATED TIME TO CRACK";
     display: block;
     margin-bottom: 9px;
-    color: #888;
-    font-family: "Netflix Sans", sans-serif;
+    color: var(--muted);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 1.2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
   }
 </style>
 </head>
 
 <body>
+
+  <button id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle light/dark mode">
+    <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </svg>
+  </button>
 
   <h1>Password Strength Checker</h1>
 
@@ -226,19 +267,22 @@
   <div id="crack-time">—</div>
 
 <script>
+  const root = document.documentElement;
   const pw = document.getElementById('pw');
   const fill = document.getElementById('fill');
   const label = document.getElementById('label');
   const toggle = document.getElementById('toggle');
   const crackTime = document.getElementById('crack-time');
+  const themeToggle = document.getElementById('theme-toggle');
 
+  // [text, width, dark-mode color, light-mode color]
   const levels = [
-    ['', 0, '#444'],
-    ['Very weak', 20, '#e5484d'],
-    ['Weak', 40, '#f76b15'],
-    ['Fair', 60, '#f5d90a'],
-    ['Strong', 80, '#46a758'],
-    ['Very strong', 100, '#30d158']
+    ['', 0, '#444', '#d4d4d8'],
+    ['Very weak', 20, '#e5484d', '#d92d3a'],
+    ['Weak', 40, '#f76b15', '#d9560a'],
+    ['Fair', 60, '#f5d90a', '#c99a00'],
+    ['Strong', 80, '#46a758', '#2f8a43'],
+    ['Very strong', 100, '#30d158', '#1f9d41']
   ];
 
   // Estimate password cracking time
@@ -246,7 +290,6 @@
     if (!password) return '—';
 
     let pool = 0;
-
     if (/[a-z]/.test(password)) pool += 26;
     if (/[A-Z]/.test(password)) pool += 26;
     if (/[0-9]/.test(password)) pool += 10;
@@ -256,69 +299,67 @@
     const seconds = guesses / 1e10;
 
     if (seconds < 1) return 'Less than a second';
-
-    if (seconds < 60)
-      return `${Math.ceil(seconds)} seconds`;
-
-    if (seconds < 3600)
-      return `${Math.ceil(seconds / 60)} minutes`;
-
-    if (seconds < 86400)
-      return `${Math.ceil(seconds / 3600)} hours`;
-
-    if (seconds < 31536000)
-      return `${Math.ceil(seconds / 86400)} days`;
-
-    if (seconds < 31536000000)
-      return `${Math.ceil(seconds / 31536000)} years`;
-
-    if (seconds < 31536000000000)
-      return `${(seconds / 31536000).toFixed(0)} years`;
-
+    if (seconds < 60) return `${Math.ceil(seconds)} seconds`;
+    if (seconds < 3600) return `${Math.ceil(seconds / 60)} minutes`;
+    if (seconds < 86400) return `${Math.ceil(seconds / 3600)} hours`;
+    if (seconds < 31536000) return `${Math.ceil(seconds / 86400)} days`;
+    if (seconds < 31536000000) return `${Math.ceil(seconds / 31536000)} years`;
+    if (seconds < 31536000000000) return `${(seconds / 31536000).toFixed(0)} years`;
     return `${(seconds / 31536000).toExponential(2)} years`;
   }
 
-  pw.addEventListener('input', () => {
+  function render() {
     const v = pw.value;
+    const dark = root.dataset.theme === 'dark';
 
     let s = 0;
-
     if (v.length) {
       if (v.length >= 8) s++;
       if (v.length >= 12) s++;
       if (/[a-z]/.test(v) && /[A-Z]/.test(v)) s++;
       if (/\d/.test(v)) s++;
       if (/[^A-Za-z0-9]/.test(v)) s++;
-
       if (s === 0) s = 1;
     }
 
-    const [text, width, color] = levels[s];
+    const [text, width, darkColor, lightColor] = levels[s];
+    const color = dark ? darkColor : lightColor;
 
     label.textContent = text;
-    label.style.color = s ? color : '#777';
+    label.style.color = s ? color : '';
 
     fill.style.width = width + '%';
-    fill.style.background = color;
+    fill.style.background = s ? color : '';
 
     crackTime.textContent = estimateCrackTime(v);
-    crackTime.style.borderColor = s ? color + '55' : '#252525';
-  });
+    crackTime.style.borderColor = s ? color + '66' : '';
+  }
+
+  pw.addEventListener('input', render);
 
   toggle.addEventListener('click', () => {
     const show = pw.type === 'password';
-
     pw.type = show ? 'text' : 'password';
-
     toggle.classList.toggle('on', show);
-
-    toggle.setAttribute(
-      'aria-label',
-      show ? 'Hide password' : 'Show password'
-    );
-
+    toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
     pw.focus();
   });
+
+  function syncThemeLabel() {
+    const dark = root.dataset.theme === 'dark';
+    themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  themeToggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncThemeLabel();
+    render();
+  });
+
+  syncThemeLabel();
+  render();
 </script>
 
 </body>

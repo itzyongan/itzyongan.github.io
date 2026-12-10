@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Sugar cubes">
+<defs><g id="cube" stroke="#599fda" stroke-width="7" stroke-linejoin="round"><path fill="#fff" d="M0 26 45 0 90 26 45 52Z"/><path fill="#f8fbff" d="M0 26 45 52 45 104 0 78Z"/><path fill="#c7e3fa" d="M45 52 90 26 90 78 45 104Z"/></g></defs>
+<use href="#cube" x="38" y="110"/><use href="#cube" x="128" y="110"/><use href="#cube" x="83" y="43"/>
+</svg>

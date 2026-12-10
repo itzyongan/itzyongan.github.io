@@ -861,7 +861,7 @@
     })();
   </script>
   <script>
-    // Sync "Live site" links with each repo's About → Website field
+    // Sync project links: repo URL (follows renames/transfers) and About → Website field
     document.querySelectorAll('#projects .feature').forEach(async (card) => {
       const live = card.querySelector('.btn.p');
       const repo = card.querySelector('a[href^="https://github.com/"]');
@@ -875,13 +875,15 @@
         try {
           const res = await fetch('https://api.github.com/repos/' + key.slice(5));
           if (res.ok) {
-            c = { url: (await res.json()).homepage, t: Date.now() };
+            const d = await res.json();
+            c = { url: d.homepage, repo: d.html_url, t: Date.now() };
             localStorage.setItem(key, JSON.stringify(c));
           }
         } catch (e) {}
       }
 
       if (c?.url?.startsWith('https://')) live.href = c.url;
+      if (c?.repo?.startsWith('https://github.com/')) repo.href = c.repo;
     });
   </script>
 </body>

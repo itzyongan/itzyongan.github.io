@@ -94,23 +94,36 @@ Visit:
 http://localhost:8000/password-strength-checker/
 ```
 
-## Project Structure
+## Install and use offline
 
-```text
-password-strength-checker/
-├── index.html   # Application markup, styles, and JavaScript
-└── README.md    # Project documentation
-```
+Open the [app](https://itzyongan.github.io/password-strength-checker/) online and wait for **Ready for offline use**. The small status line checks the controlling worker and every required asset. If preparation fails, reconnect and reopen the page.
 
-## Deployment
+- **iOS Safari** — Open the Share menu, choose **Add to Home Screen**, enable **Open as Web App** if offered, then tap **Add**.
+- **Android Chrome** — Open the browser menu and choose **Install app** or **Add to Home screen**, then confirm installation.
 
-GitHub Pages publishes [Password Strength Checker](https://itzyongan.github.io/password-strength-checker/) from the `password-strength-checker/` directory in the [portfolio repository](https://github.com/itzyongan/itzyongan.github.io), using the `main` branch and `/ (root)` publishing source.
+Open the installed app once online and check its own readiness status. Browsers can give the installed app separate storage. The OS or browser can evict cached files. Clearing site data or removing the app can also remove its offline copy. Reopen online to prepare it again.
+
+## Cache and releases
+
+The worker at `/password-strength-checker/sw.js` controls `/password-strength-checker/`. It stores the HTML (including all application code and styles), manifest, favicon, and three PNG icons in `password-strength-checker-shell-v1`. Directory and `index.html` navigations use the cached HTML. Other cached assets use exact URL matches. User input never enters the cache.
+
+For each release that changes an application asset, bump the version suffix in this app's `sw.js` and update its file list if needed. Publish the complete directory together through GitHub Pages on `main` with the repository root as the publishing source. HTTPS and the canonical trailing slash are required for the published installation flow. No build step is needed.
+
+Installation caches the complete release in one batch. A failed update leaves the active cache available. Browsers check for worker updates on visits, and the app requests a check when connectivity returns. After all open tabs and standalone windows for this app close, the downloaded worker can activate and remove this app's obsolete caches. Active sessions keep their inputs throughout the update. If you reopen immediately, the browser may keep the previous release active until the next time all of its windows close.
+
+## Offline checks
+
+1. For local testing, serve the repository root with `python -m http.server 8000` and open `http://localhost:8000/password-strength-checker/`. A direct file preview supports the tool's calculations only.
+2. On iOS and Android, install as above, confirm readiness in the installed app, then enable airplane mode and turn Wi-Fi off. Close all instances, launch from its home-screen icon, and refresh. Check the icon, standalone layout, and controls in portrait and landscape.
+3. Type sample passwords, check the strength bar and cracking estimate, and toggle visibility.
+4. With both apps prepared, stop the local server or disconnect the host. Reopen each canonical URL in a new tab. Both should work independently.
+5. On a local test copy, bump only this worker's cache version and temporarily withhold a required icon. Check for a worker update in browser developer tools. The install should fail and the old version should still work offline. Restore the icon and retry online. Close this app's windows and reopen. Verify that only its own cache version changed.
 
 ## Privacy
 
 Password-strength checks and cracking-time calculations are performed locally in the browser using JavaScript. The application code does not send entered passwords to a backend or API.
 
-The page does load font files from an external font host.
+The interface uses system fonts. The app never transmits, logs, or saves password input. Only the theme preference is written to local storage.
 
 For sensitive accounts, use a trusted password manager to generate and store unique passwords. Do not treat a strength score or cracking-time estimate as proof that a password is secure.
 

@@ -7,6 +7,12 @@
   <meta name="description" content="Check password strength and see an estimated cracking time in your browser.">
   <link rel="canonical" href="https://itzyongan.github.io/password-strength-checker/">
   <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Password Strength Checker">
   <meta property="og:description" content="Check password strength and see an estimated cracking time in your browser.">
@@ -25,11 +31,6 @@
 </script>
 
 <style>
-  @font-face { font-family: "Netflix Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Lt.woff2") format("woff2"); }
-  @font-face { font-family: "Netflix Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Rg.woff2") format("woff2"); }
-  @font-face { font-family: "Netflix Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Md.woff2") format("woff2"); }
-  @font-face { font-family: "Netflix Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Md.woff2") format("woff2"); }
-  @font-face { font-family: "Netflix Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Bd.woff2") format("woff2"); }
 
   /* Light (default) */
   :root {
@@ -81,13 +82,13 @@
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    font-family: "Netflix Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     color: var(--text);
     transition: background .25s, color .25s;
   }
 
   h1, input, button, #label, #crack-time {
-    font-family: "Netflix Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
   h1 {
@@ -237,6 +238,7 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
   }
+  #offline-status { margin: 12px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
 </style>
 </head>
 
@@ -385,5 +387,70 @@
   render();
 </script>
 
+<p id="offline-status" role="status">Preparing offline copy…</p>
+<script>
+  (() => {
+    const status = document.getElementById('offline-status');
+    const failed = 'Offline copy unavailable. Reconnect to retry.';
+    const scope = new URL('./', location.href).href;
+    const workers = navigator.serviceWorker;
+    let check = 0;
+
+    function verify() {
+      const worker = workers.controller;
+      if (worker?.scriptURL !== new URL('sw.js', scope).href) return;
+      const id = ++check;
+      const channel = new MessageChannel();
+      function finish(ready) {
+        clearTimeout(timer);
+        channel.port1.close();
+        if (id === check) status.textContent = ready ? 'Ready for offline use' : failed;
+      }
+      const timer = setTimeout(() => finish(false), 30000);
+      channel.port1.onmessage = event => finish(event.data === true);
+      try {
+        worker.postMessage({ type: 'check-offline', online: navigator.onLine }, [channel.port2]);
+      } catch { finish(false); }
+    }
+
+    async function register() {
+      try {
+        const registration = await workers.register('./sw.js', { scope: './', updateViaCache: 'none' });
+        function watchInstall() {
+          const worker = registration.installing;
+          if (!worker) return;
+          function changed() {
+            if (worker.state === 'redundant' && !workers.controller) status.textContent = failed;
+          }
+          worker.addEventListener('statechange', changed);
+          changed();
+        }
+        registration.addEventListener('updatefound', watchInstall);
+        watchInstall();
+        if (!registration.active && !registration.installing && !registration.waiting) status.textContent = failed;
+        verify();
+      } catch {
+        if (workers.controller) verify();
+        else status.textContent = failed;
+      }
+    }
+
+    if (!workers || !window.isSecureContext || location.protocol === 'file:') {
+      status.textContent = 'Offline installation unavailable here';
+      return;
+    }
+    workers.addEventListener('controllerchange', verify);
+    window.addEventListener('pageshow', verify);
+    window.addEventListener('online', async () => {
+      verify();
+      try {
+        const registration = await workers.getRegistration(scope);
+        if (registration?.scope === scope) await registration.update();
+        else await register();
+      } catch { /* The connection may still be down. */ }
+    });
+    register();
+  })();
+</script>
 </body>
 </html>

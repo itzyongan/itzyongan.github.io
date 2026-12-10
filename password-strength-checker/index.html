@@ -73,7 +73,7 @@
     --card-shadow: none;
   }
 
-  html, body { height: 100%; margin: 0; background: var(--bg); }
+  html, body { touch-action: manipulation; height: 100%; margin: 0; background: var(--bg); }
 
   body {
     display: flex;
@@ -239,6 +239,7 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
   }
+  #offline-status:empty { display: none; }
   #offline-status { margin: 12px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
 </style>
 </head>
@@ -356,7 +357,7 @@
     pw.type = show ? 'text' : 'password';
     toggle.classList.toggle('on', show);
     toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-    pw.focus();
+    pw.focus({ preventScroll: true });
   });
 
   function syncThemeLabel() {
@@ -405,7 +406,7 @@
       function finish(ready) {
         clearTimeout(timer);
         channel.port1.close();
-        if (id === check) status.textContent = ready ? 'Ready for offline use' : failed;
+        if (id === check) status.textContent = ready ? '' : failed;
       }
       const timer = setTimeout(() => finish(false), 30000);
       channel.port1.onmessage = event => finish(event.data === true);

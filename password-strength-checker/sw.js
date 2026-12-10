@@ -1,5 +1,5 @@
 const PREFIX = 'password-strength-checker-shell-';
-const CACHE = PREFIX + 'v2';
+const CACHE = PREFIX + 'v4';
 const scope = self.registration.scope;
 const files = ['index.html', 'manifest.json', 'favicon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const assets = new Set(files.map(file => new URL(file, scope).href));

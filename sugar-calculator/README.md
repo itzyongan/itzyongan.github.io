@@ -129,16 +129,16 @@ The application supports both light and dark appearances.
 
 ## Install and use offline
 
-Open the [app](https://itzyongan.github.io/sugar-calculator/) online and wait for **Ready for offline use**. The small status line checks the controlling worker and every required asset. If preparation fails, reconnect and reopen the page.
+Open the [app](https://itzyongan.github.io/sugar-calculator/) online and wait for **Preparing offline copy…** to disappear. The app clears this message after verifying its worker and cached files. If preparation fails, reconnect and reopen the page.
 
 - **iOS Safari** — Open the Share menu, choose **Add to Home Screen**, enable **Open as Web App** if offered, then tap **Add**.
 - **Android Chrome** — Open the browser menu and choose **Install app** or **Add to Home screen**, then confirm installation.
 
-Open the installed app once online and check its own readiness status. Browsers can give the installed app separate storage. The OS or browser can evict cached files. Clearing site data or removing the app can also remove its offline copy. Reopen online to prepare it again.
+Open the installed app once online and wait for preparation to finish. Browsers can give the installed app separate storage. The OS or browser can evict cached files. Clearing site data or removing the app can also remove its offline copy. Reopen online to prepare it again.
 
 ## Cache and releases
 
-The worker at `/sugar-calculator/sw.js` controls `/sugar-calculator/`. It stores the HTML (including all application code and styles), manifest, favicon, and three PNG icons in `sugar-calculator-shell-v2`. Directory and `index.html` navigations use the cached HTML. Other cached assets use exact URL matches. User input never enters the cache.
+The worker at `/sugar-calculator/sw.js` controls `/sugar-calculator/`. It stores the HTML (including all application code and styles), manifest, favicon, and three PNG icons in `sugar-calculator-shell-v4`. Directory and `index.html` navigations use the cached HTML. Other cached assets use exact URL matches. User input never enters the cache.
 
 For each release that changes an application asset, bump the version suffix in this app's `sw.js` and update its file list if needed. Publish the complete directory together through GitHub Pages on `main` with the repository root as the publishing source. HTTPS and the canonical trailing slash are required for the published installation flow. No build step is needed.
 
@@ -147,7 +147,7 @@ Installation caches the complete release in one batch. A failed update leaves th
 ## Offline checks
 
 1. For local testing, serve the repository root with `python -m http.server 8000` and open `http://localhost:8000/sugar-calculator/`. A direct file preview supports the tool's calculations only.
-2. On iOS and Android, install as above, confirm readiness in the installed app, then enable airplane mode and turn Wi-Fi off. Close all instances, launch from its home-screen icon, and refresh. Check the icon, standalone layout, and controls in portrait and landscape.
+2. On iOS and Android, install as above, let the installed app finish preparing its offline copy, then enable airplane mode and turn Wi-Fi off. Close all instances, launch from its home-screen icon, and refresh. Check the icon, standalone layout, and controls in portrait and landscape.
 3. Try a drink with 10.6 g per 100 ml and a 330 ml serving. Expect 35 g, 8.7 teaspoons, and a warning for the 25 g limit. Switch to Food, try another serving, then toggle the theme and reopen.
 4. With both apps prepared, stop the local server or disconnect the host. Reopen each canonical URL in a new tab. Both should work independently.
 5. On a local test copy, bump only this worker's cache version and temporarily withhold a required icon. Check for a worker update in browser developer tools. The install should fail and the old version should still work offline. Restore the icon and retry online. Close this app's windows and reopen. Verify that only its own cache version changed.

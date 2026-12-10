@@ -71,7 +71,7 @@
     --bad: #e5484d; --bad-line: rgba(229,72,77,.5); --bad-bg: #1a0b0c;
   }
 
-  html, body { min-height: 100%; margin: 0; background: var(--bg); }
+  html, body { touch-action: manipulation; min-height: 100%; margin: 0; background: var(--bg); }
 
   body {
     display: flex;
@@ -214,6 +214,7 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
   }
+  #offline-status:empty { display: none; }
   #offline-status { margin: 12px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
 </style>
 </head>
@@ -352,7 +353,7 @@
       function finish(ready) {
         clearTimeout(timer);
         channel.port1.close();
-        if (id === check) status.textContent = ready ? 'Ready for offline use' : failed;
+        if (id === check) status.textContent = ready ? '' : failed;
       }
       const timer = setTimeout(() => finish(false), 30000);
       channel.port1.onmessage = event => finish(event.data === true);

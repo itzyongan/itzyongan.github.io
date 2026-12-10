@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Sugar Calculator",
   "short_name": "Sugar Calculator",
-  "description": "Calculate sugar in drinks and food and compare daily limits, even offline.",
+  "description": "Calculate sugar in drinks and food and compare daily limits.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

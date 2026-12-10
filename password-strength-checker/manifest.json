@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Password Strength Checker",
   "short_name": "Password Strength Checker",
-  "description": "Check password strength and estimated cracking time privately, even offline.",
+  "description": "Check password strength and estimated cracking time privately.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

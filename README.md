@@ -1,12 +1,11 @@
-
-# 🥤 Sugary Drinks Calculator
+# 🥤 Sugar Calculator
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Dependencies](https://img.shields.io/badge/Dependencies-None-success?style=flat-square)
 
-A simple, lightweight, and responsive web calculator that helps users understand how much sugar they consume from beverages and compare it with daily added sugar limits.
+A simple, lightweight, and responsive web calculator that helps users understand how much sugar they consume from drinks and food and compare it with daily added sugar limits.
 
 Built with pure HTML, CSS, and vanilla JavaScript — no frameworks, external dependencies, or backend required.
 
@@ -35,13 +34,13 @@ All you need is a modern web browser.
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/itzyongan/sugary-drinks-calculator.git
+   git clone https://github.com/itzyongan/sugar-calculator.git
    ```
 
 2. Navigate to the project directory:
 
    ```bash
-   cd sugary-drinks-calculator
+   cd sugar-calculator
    ```
 
 3. Open `index.html` in your browser.
@@ -50,9 +49,9 @@ No package installation, build process, or server is required.
 
 ## 📖 How to Use
 
-1. Check the nutritional label of your beverage.
-2. Enter the sugar content in grams per 100 ml.
-3. Enter the amount of beverage in milliliters.
+1. Check the nutritional label, then choose **Drink** or **Food**.
+2. Enter the sugar content in grams per 100 ml (drink) or 100 g (food).
+3. Enter the amount in milliliters (drink) or grams (food).
 4. View your results instantly.
 
 The calculator displays:
@@ -67,7 +66,7 @@ The calculator displays:
 ### Total Sugar
 
 ```
-Total sugar (g) = Sugar per 100 ml × Drink volume (ml) / 100
+Total sugar (g) = Sugar per 100 ml or g × Amount (ml or g) / 100
 ```
 
 ### Teaspoons of Sugar
@@ -131,7 +130,7 @@ The application supports both light and dark appearances.
 ## 📁 Project Structure
 
 ```
-sugary-drinks-calculator/
+sugar-calculator/
 ├── index.html    # HTML, CSS, and JavaScript
 └── README.md     # Project documentation
 ```

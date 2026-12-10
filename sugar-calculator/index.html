@@ -21,15 +21,8 @@
 <meta name="claude:search" content="A light and dark themed sugar calculator for drinks and food. Type the grams of sugar per 100 ml or 100 g and the amount to see total sugar and teaspoons. Separate Male and Female warnings show when the daily added sugar limit is exceeded. Also known as a sugar intake checker.">
 
 <script>
-  // Apply theme before paint: saved choice first, otherwise the OS setting
-  (function () {
-    let t = null;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (t !== 'dark' && t !== 'light') {
-      t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    document.documentElement.dataset.theme = t;
-  })();
+  document.documentElement.dataset.theme =
+    window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 </script>
 
 <style>
@@ -335,73 +328,37 @@
 
   syncThemeLabel();
   update();
+
+  // Storage can require starting another process on a cold mobile launch.
+  requestAnimationFrame(() => setTimeout(() => {
+    let saved;
+    try { saved = localStorage.getItem('theme'); } catch { return; }
+    if ((saved === 'light' || saved === 'dark') && saved !== root.dataset.theme) {
+      root.dataset.theme = saved;
+      syncThemeLabel();
+    }
+  }, 0));
 </script>
 <p id="offline-status" role="status">Preparing offline copy…</p>
 <script>
-  (() => {
+  requestAnimationFrame(() => setTimeout(async () => {
     const status = document.getElementById('offline-status');
-    const failed = 'Offline copy unavailable. Reconnect to retry.';
-    const scope = new URL('./', location.href).href;
-    const workers = navigator.serviceWorker;
-    let check = 0;
-
-    function verify() {
-      const worker = workers.controller;
-      if (worker?.scriptURL !== new URL('sw.js', scope).href) return;
-      const id = ++check;
-      const channel = new MessageChannel();
-      function finish(ready) {
-        clearTimeout(timer);
-        channel.port1.close();
-        if (id === check) status.textContent = ready ? '' : failed;
+    try {
+      const workers = navigator.serviceWorker;
+      if (!workers || location.protocol === 'file:') {
+        status.textContent = 'Offline installation unavailable here';
+        return;
       }
-      const timer = setTimeout(() => finish(false), 30000);
-      channel.port1.onmessage = event => finish(event.data === true);
-      try {
-        worker.postMessage({ type: 'check-offline', online: navigator.onLine }, [channel.port2]);
-      } catch { finish(false); }
+      const controlled = workers.controller?.scriptURL === new URL('./sw.js', location.href).href;
+      const [offline, registration] = await Promise.all([
+        import('./offline.js?v=1'),
+        controlled ? null : workers.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(() => null)
+      ]);
+      offline.monitor(registration);
+    } catch {
+      status.textContent = 'Offline copy unavailable. Reconnect to retry.';
     }
-
-    async function register() {
-      try {
-        const registration = await workers.register('./sw.js', { scope: './', updateViaCache: 'none' });
-        function watchInstall() {
-          const worker = registration.installing;
-          if (!worker) return;
-          function changed() {
-            if (worker.state === 'redundant' && !workers.controller) status.textContent = failed;
-          }
-          worker.addEventListener('statechange', changed);
-          changed();
-        }
-        registration.addEventListener('updatefound', watchInstall);
-        watchInstall();
-        if (!registration.active && !registration.installing && !registration.waiting) status.textContent = failed;
-      } catch {
-        if (workers.controller) verify();
-        else status.textContent = failed;
-      }
-    }
-
-    if (!workers || !window.isSecureContext || location.protocol === 'file:') {
-      status.textContent = 'Offline installation unavailable here';
-      return;
-    }
-    workers.addEventListener('controllerchange', verify);
-    window.addEventListener('pageshow', event => {
-      if (event.persisted) verify();
-    });
-    window.addEventListener('online', async () => {
-      verify();
-      try {
-        const registration = await workers.getRegistration(scope);
-        if (registration?.scope === scope) await registration.update();
-        else await register();
-      } catch { /* The connection may still be down. */ }
-    });
-    if (workers.controller?.scriptURL === new URL('sw.js', scope).href) verify();
-    else register();
-  })();
+  }, 0));
 </script>
 </body>
 </html>

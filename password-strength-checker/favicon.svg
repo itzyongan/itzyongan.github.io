@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Padlock">
+<path d="M76 113V77a52 52 0 0 1 104 0v36" fill="none" stroke="#374151" stroke-width="20" stroke-linecap="round"/>
+<rect x="42" y="105" width="172" height="126" rx="24" fill="#ffbd18"/>
+<path fill="#252f3d" d="M128 137a20 20 0 0 0-11 37l-7 25h36l-7-25a20 20 0 0 0-11-37Z"/>
+</svg>

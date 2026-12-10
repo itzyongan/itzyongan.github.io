@@ -240,7 +240,7 @@
     * { transition: none !important; }
   }
   #offline-status:empty { display: none; }
-  #offline-status { margin: 12px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+  #offline-status { position: relative; top: 12px; height: 0; margin: 0; color: var(--muted); font-size: 12px; text-align: center; }
 </style>
 </head>
 
@@ -430,7 +430,6 @@
         registration.addEventListener('updatefound', watchInstall);
         watchInstall();
         if (!registration.active && !registration.installing && !registration.waiting) status.textContent = failed;
-        verify();
       } catch {
         if (workers.controller) verify();
         else status.textContent = failed;
@@ -442,7 +441,9 @@
       return;
     }
     workers.addEventListener('controllerchange', verify);
-    window.addEventListener('pageshow', verify);
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) verify();
+    });
     window.addEventListener('online', async () => {
       verify();
       try {
@@ -451,7 +452,8 @@
         else await register();
       } catch { /* The connection may still be down. */ }
     });
-    register();
+    if (workers.controller?.scriptURL === new URL('sw.js', scope).href) verify();
+    else register();
   })();
 </script>
 </body>

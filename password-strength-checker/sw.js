@@ -1,5 +1,5 @@
 const PREFIX = 'password-strength-checker-shell-';
-const CACHE = PREFIX + 'v5';
+const CACHE = PREFIX + 'v6';
 const scope = self.registration.scope;
 const files = ['index.html', 'manifest.json?v=2', 'favicon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const assets = new Set(files.map(file => new URL(file, scope).href));
@@ -56,8 +56,8 @@ self.addEventListener('message', event => {
     let ready = false;
     try {
       const cache = await caches.open(CACHE);
-      const entries = await Promise.all([...assets].map(url => cache.match(url)));
-      ready = entries.every(Boolean);
+      const keys = new Set((await cache.keys()).map(request => request.url));
+      ready = [...assets].every(url => keys.has(url));
       if (!ready && event.data.online) {
         await precache(cache);
         ready = true;

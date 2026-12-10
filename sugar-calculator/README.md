@@ -138,7 +138,7 @@ Open the installed app once online and check its own readiness status. Browsers 
 
 ## Cache and releases
 
-The worker at `/sugar-calculator/sw.js` controls `/sugar-calculator/`. It stores the HTML (including all application code and styles), manifest, favicon, and three PNG icons in `sugar-calculator-shell-v1`. Directory and `index.html` navigations use the cached HTML. Other cached assets use exact URL matches. User input never enters the cache.
+The worker at `/sugar-calculator/sw.js` controls `/sugar-calculator/`. It stores the HTML (including all application code and styles), manifest, favicon, and three PNG icons in `sugar-calculator-shell-v2`. Directory and `index.html` navigations use the cached HTML. Other cached assets use exact URL matches. User input never enters the cache.
 
 For each release that changes an application asset, bump the version suffix in this app's `sw.js` and update its file list if needed. Publish the complete directory together through GitHub Pages on `main` with the repository root as the publishing source. HTTPS and the canonical trailing slash are required for the published installation flow. No build step is needed.
 

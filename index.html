@@ -860,5 +860,29 @@
       }, { passive: false });
     })();
   </script>
+  <script>
+    // Sync "Live site" links with each repo's About → Website field
+    document.querySelectorAll('#projects .feature').forEach(async (card) => {
+      const live = card.querySelector('.btn.p');
+      const repo = card.querySelector('a[href^="https://github.com/"]');
+      if (!live || !repo) return;
+
+      const key = 'home:' + new URL(repo.href).pathname.slice(1);
+      let c;
+      try { c = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+
+      if (!c || Date.now() - c.t > 3600000) {   // 1 hour cache
+        try {
+          const res = await fetch('https://api.github.com/repos/' + key.slice(5));
+          if (res.ok) {
+            c = { url: (await res.json()).homepage, t: Date.now() };
+            localStorage.setItem(key, JSON.stringify(c));
+          }
+        } catch (e) {}
+      }
+
+      if (c?.url?.startsWith('https://')) live.href = c.url;
+    });
+  </script>
 </body>
 </html>

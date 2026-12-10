@@ -34,13 +34,13 @@ All you need is a modern web browser.
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/itzyongan/sugar-calculator.git
+   git clone https://github.com/itzyongan/itzyongan.github.io.git
    ```
 
 2. Navigate to the project directory:
 
    ```bash
-   cd sugar-calculator
+   cd itzyongan.github.io/sugar-calculator
    ```
 
 3. Open `index.html` in your browser.
@@ -139,20 +139,7 @@ The entire application is contained within a single HTML file, making it easy to
 
 ## 🌐 Deployment
 
-This project can be hosted on any static website hosting platform, including:
-
-- GitHub Pages
-- Vercel
-- Netlify
-- Cloudflare Pages
-
-### Deploy with GitHub Pages
-
-1. Open the repository settings.
-2. Navigate to **Pages**.
-3. Select **Deploy from a branch**.
-4. Choose the `main` branch and `/ (root)` directory.
-5. Click **Save**.
+GitHub Pages publishes [Sugar Calculator](https://itzyongan.github.io/sugar-calculator/) from the `sugar-calculator/` directory in the [portfolio repository](https://github.com/itzyongan/itzyongan.github.io), using the `main` branch and `/ (root)` publishing source.
 
 ## 🔒 Privacy
 

@@ -503,8 +503,8 @@
           <p>A lightweight, browser-based password strength checker that evaluates password complexity and estimates cracking time using HTML, CSS, and vanilla JavaScript.</p>
           <div class="chips"><span class="chip">Web app</span><span class="chip">Security</span><span class="chip">Vanilla JS</span><span class="chip">Vercel</span></div>
           <div class="btns">
-            <a class="btn p" href="https://itzyongan.github.io/password-strength-checker/" target="_blank" rel="noopener">Live site</a>
-            <a class="btn" href="https://github.com/itzyongan/password-strength-checker" target="_blank" rel="noopener">Repository</a>
+            <a class="btn p" href="/password-strength-checker/" target="_blank" rel="noopener">Live site</a>
+            <a class="btn" href="https://github.com/itzyongan/itzyongan.github.io/tree/main/password-strength-checker" target="_blank" rel="noopener">Repository</a>
           </div>
         </div>
         <div class="feature">
@@ -530,8 +530,8 @@
           <p>A lightweight, responsive web calculator that shows how much sugar you consume from beverages, converts it to teaspoons, and compares it with daily added sugar limits.</p>
           <div class="chips"><span class="chip">Web app</span><span class="chip">Health</span><span class="chip">Vanilla JS</span><span class="chip">Vercel</span></div>
           <div class="btns">
-            <a class="btn p" href="https://itzyongan.github.io/sugary-drinks-calculator/" target="_blank" rel="noopener">Live site</a>
-            <a class="btn" href="https://github.com/itzyongan/sugary-drinks-calculator" target="_blank" rel="noopener">Repository</a>
+            <a class="btn p" href="/sugar-calculator/" target="_blank" rel="noopener">Live site</a>
+            <a class="btn" href="https://github.com/itzyongan/itzyongan.github.io/tree/main/sugar-calculator" target="_blank" rel="noopener">Repository</a>
           </div>
         </div>
       </div>
@@ -865,7 +865,7 @@
     document.querySelectorAll('#projects .feature').forEach(async (card) => {
       const live = card.querySelector('.btn.p');
       const repo = card.querySelector('a[href^="https://github.com/"]');
-      if (!live || !repo) return;
+      if (!live || !repo || live.origin === location.origin) return;
 
       const key = 'home:' + new URL(repo.href).pathname.slice(1);
       let c;

@@ -2,7 +2,7 @@
 
 A simple, responsive, browser-based tool that evaluates password strength and displays an estimated time it could take to crack a password.
 
-**Live Demo:** https://password-strength-checker-v1.vercel.app/
+**Live Demo:** https://itzyongan.github.io/password-strength-checker/
 
 ## Features
 
@@ -60,7 +60,7 @@ The displayed estimate uses a simplified calculation:
 - **HTML5** — Page structure and password input.
 - **CSS3** — Layout, styling, responsive sizing, and strength indicator.
 - **Vanilla JavaScript** — Password evaluation, visibility toggle, and cracking-time estimation.
-- **Vercel** — Application deployment.
+- **GitHub Pages** — Application deployment.
 
 ## Getting Started
 
@@ -69,13 +69,13 @@ No build step or package installation is required.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/itzyongan/password-strength-checker.git
+git clone https://github.com/itzyongan/itzyongan.github.io.git
 ```
 
 ### 2. Navigate to the project directory
 
 ```bash
-cd password-strength-checker
+cd itzyongan.github.io/password-strength-checker
 ```
 
 ### 3. Run the application
@@ -85,13 +85,13 @@ Open `index.html` directly in your browser.
 Alternatively, start a local development server:
 
 ```bash
-python -m http.server 8000
+python -m http.server 8000 --directory ..
 ```
 
 Visit:
 
 ```text
-http://localhost:8000
+http://localhost:8000/password-strength-checker/
 ```
 
 ## Project Structure
@@ -104,14 +104,7 @@ password-strength-checker/
 
 ## Deployment
 
-This project is a static website and can be deployed using Vercel or any static hosting provider.
-
-### Deploy with Vercel
-
-1. Import the GitHub repository into Vercel.
-2. Configure the project as a static website.
-3. No build command is required.
-4. Deploy the project.
+GitHub Pages publishes [Password Strength Checker](https://itzyongan.github.io/password-strength-checker/) from the `password-strength-checker/` directory in the [portfolio repository](https://github.com/itzyongan/itzyongan.github.io), using the `main` branch and `/ (root)` publishing source.
 
 ## Privacy
 

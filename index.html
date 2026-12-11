@@ -489,49 +489,49 @@
     <section id="projects">
       <h2>Projects</h2>
       <div class="projects">
-        <div class="feature">
+        <div class="feature" data-repo-id="647143494">
           <h3>Asia PvP Servers</h3>
           <p>1.9+ Asia Minecraft PvP Servers. Game modes include duels and free-for-all, with all popular kits, including Swords, Crystals, Netherite, Boxing, and more!</p>
-          <div class="chips"><span class="chip">Directory</span><span class="chip">Open source</span><span class="chip">Vercel</span></div>
+          <div class="chips"><span class="chip">Astro</span><span class="chip">TypeScript</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">Node.js</span><span class="chip">npm</span><span class="chip">GitHub Actions</span></div>
           <div class="btns">
             <a class="btn p" href="https://asia.minecraft.pe/" target="_blank" rel="noopener">Live site</a>
-            <a class="btn" href="https://github.com/itzyongan/asia-pvp-servers" target="_blank" rel="noopener">Repository</a>
+            <a class="btn" href="https://github.com/itzyongan/asia-pvp-server-list" target="_blank" rel="noopener">Repository</a>
           </div>
         </div>
-        <div class="feature">
+        <div class="feature" data-repo-id="1438424553">
           <h3>Password Strength Checker</h3>
           <p>A lightweight, browser-based password strength checker that evaluates password complexity and estimates cracking time using HTML, CSS, and vanilla JavaScript.</p>
-          <div class="chips"><span class="chip">Web app</span><span class="chip">Security</span><span class="chip">Vanilla JS</span><span class="chip">Vercel</span></div>
+          <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Vanilla JavaScript</span><span class="chip">Vercel</span></div>
           <div class="btns">
-            <a class="btn p" href="/password-strength-checker/" target="_blank" rel="noopener">Live site</a>
-            <a class="btn" href="https://github.com/itzyongan/itzyongan.github.io/tree/main/password-strength-checker" target="_blank" rel="noopener">Repository</a>
+            <a class="btn p" href="https://itzyongan.github.io/password-strength-checker/" target="_blank" rel="noopener">Live site</a>
+            <a class="btn" href="https://github.com/itzyongan/password-strength-checker" target="_blank" rel="noopener">Repository</a>
           </div>
         </div>
-        <div class="feature">
+        <div class="feature" data-repo-id="1453737358">
           <h3>From Angkor to Antarctica</h3>
           <p>A Cambodian Gen Z expedition to the geographic South Pole. Taking Cambodia from Angkor to Antarctica through youth ambition, environmental awareness, cultural exchange, and an extraordinary 111 km journey.</p>
-          <div class="chips"><span class="chip">HTML/CSS/JS</span><span class="chip">Bilingual</span><span class="chip">Static site</span></div>
+          <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Vanilla JavaScript</span><span class="chip">SVG</span></div>
           <div class="btns">
             <a class="btn p" href="https://angkortoantarctica.live/" target="_blank" rel="noopener">Live site</a>
             <a class="btn" href="https://github.com/itzyongan/angkortoantarctica" target="_blank" rel="noopener">Repository</a>
           </div>
         </div>
-        <div class="feature">
+        <div class="feature" data-repo-id="1461583300">
           <h3>SmartRoute AI</h3>
           <p>An intelligent trip planner for Cambodia. Plan routes, estimate travel costs and vehicle range, and discover fuel stations and EV charging points — all in one platform.</p>
-          <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Leaflet</span></div>
+          <div class="chips"><span class="chip">React 18</span><span class="chip">Vite 6</span><span class="chip">Tailwind CSS 3</span><span class="chip">Google Maps Platform</span><span class="chip">OSRM</span><span class="chip">Lucide React</span><span class="chip">JavaScript</span></div>
           <div class="btns">
             <a class="btn p" href="https://smartroute-dev.vercel.app" target="_blank" rel="noopener">Live site</a>
             <a class="btn" href="https://github.com/OengDida/SmartRoute-AI" target="_blank" rel="noopener">Repository</a>
           </div>
         </div>
-        <div class="feature">
+        <div class="feature" data-repo-id="1489608100">
           <h3>Sugar Calculator</h3>
-          <p>A lightweight, responsive web calculator that shows how much sugar you consume from beverages, converts it to teaspoons, and compares it with daily added sugar limits.</p>
-          <div class="chips"><span class="chip">Web app</span><span class="chip">Health</span><span class="chip">Vanilla JS</span><span class="chip">Vercel</span></div>
+          <p>A lightweight, client-side calculator for beverage sugar content and daily added sugar limits, built with vanilla JavaScript.</p>
+          <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">LocalStorage</span><span class="chip">SVG</span></div>
           <div class="btns">
-            <a class="btn p" href="/sugar-calculator/" target="_blank" rel="noopener">Live site</a>
-            <a class="btn" href="https://github.com/itzyongan/itzyongan.github.io/tree/main/sugar-calculator" target="_blank" rel="noopener">Repository</a>
+            <a class="btn p" href="https://itzyongan.github.io/sugar-calculator/" target="_blank" rel="noopener">Live site</a>
+            <a class="btn" href="https://github.com/itzyongan/sugar-calculator" target="_blank" rel="noopener">Repository</a>
           </div>
         </div>
       </div>
@@ -861,29 +861,41 @@
     })();
   </script>
   <script>
-    // Sync project links: repo URL (follows renames/transfers) and About → Website field
-    document.querySelectorAll('#projects .feature').forEach(async (card) => {
+    // GitHub repository IDs stay the same across renames and transfers.
+    document.querySelectorAll('#projects [data-repo-id]').forEach(async (card) => {
+      const id = card.dataset.repoId;
+      const key = 'project-metadata:' + id;
       const live = card.querySelector('.btn.p');
-      const repo = card.querySelector('a[href^="https://github.com/"]');
-      if (!live || !repo || live.origin === location.origin) return;
+      const repo = card.querySelector('.btn:not(.p)');
+      const description = card.querySelector('p');
 
-      const key = 'home:' + new URL(repo.href).pathname.slice(1);
-      let c;
-      try { c = JSON.parse(localStorage.getItem(key)); } catch (e) {}
-
-      if (!c || Date.now() - c.t > 3600000) {   // 1 hour cache
-        try {
-          const res = await fetch('https://api.github.com/repos/' + key.slice(5));
-          if (res.ok) {
-            const d = await res.json();
-            c = { url: d.homepage, repo: d.html_url, t: Date.now() };
-            localStorage.setItem(key, JSON.stringify(c));
-          }
-        } catch (e) {}
+      function render(data) {
+        if (!data.html_url?.startsWith('https://github.com/')) return;
+        repo.href = data.html_url;
+        description.textContent = data.description || '';
+        description.hidden = !data.description;
+        const hasWebsite = /^https?:\/\//i.test(data.homepage || '');
+        live.hidden = !hasWebsite;
+        if (hasWebsite) live.href = data.homepage;
+        else live.removeAttribute('href');
       }
 
-      if (c?.url?.startsWith('https://')) live.href = c.url;
-      if (c?.repo?.startsWith('https://github.com/')) repo.href = c.repo;
+      try {
+        const cached = JSON.parse(localStorage.getItem(key));
+        if (cached) {
+          render(cached);
+          if (Date.now() - cached.updated < 3600000) return;
+        }
+      } catch { /* Storage can be unavailable in private browsing. */ }
+
+      try {
+        const response = await fetch('https://api.github.com/repositories/' + id);
+        if (!response.ok) return;
+        const { html_url, homepage, description } = await response.json();
+        const data = { html_url, homepage, description, updated: Date.now() };
+        render(data);
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch { /* Keep the last available card details while offline. */ }
     });
   </script>
 </body>

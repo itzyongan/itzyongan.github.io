@@ -1,24 +1,63 @@
-# Password Strength Checker
+# 🔐 Password Strength Checker
 
-A simple, responsive, browser-based tool that evaluates password strength and displays an estimated time it could take to crack a password.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Dependencies](https://img.shields.io/badge/Dependencies-None-success?style=flat-square)
 
-**Live Demo:** https://itzyongan.github.io/password-strength-checker/
+A simple, lightweight, and responsive browser-based tool that checks password strength and displays an illustrative estimate of how long it could take to crack a password.
 
-## Features
+Built with pure HTML, CSS, and vanilla JavaScript — no frameworks, external dependencies, or backend required.
 
-- **Instant strength feedback** — Updates as you type.
-- **Five strength levels** — Very weak, Weak, Fair, Strong, and Very strong.
-- **Visual strength indicator** — Color-coded progress bar and status label.
-- **Show/hide password** — Toggle password visibility while typing.
-- **Estimated cracking time** — Displays a rough estimate based on password length and character types.
-- **Lightweight and dependency-free** — Built with plain HTML, CSS, and JavaScript.
+## ✨ Features
 
-## How Strength Is Evaluated
+- ⚡ Instant strength feedback as you type.
+- 📊 Five strength levels: Very weak, Weak, Fair, Strong, and Very strong.
+- 🚦 Color-coded strength bar and status label.
+- 👁️ Show or hide the password while typing.
+- ⏱️ Illustrative cracking-time estimate based on password length and character types.
+- 🌗 Light and dark themes with system preference detection.
+- 💾 Saves the selected theme preference using localStorage.
+- 📱 Responsive, mobile-friendly interface.
+- 📦 Zero external dependencies.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+All you need is a modern web browser.
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/itzyongan/itzyongan.github.io.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd itzyongan.github.io/password-strength-checker
+   ```
+
+3. Open `index.html` in your browser.
+
+No package installation, build process, or server is required.
+
+## 📖 How to Use
+
+1. Type a password into the input field.
+2. View its strength level and the illustrative cracking-time estimate.
+3. Use the eye button to show or hide the password.
+4. Use the theme button to switch between light and dark mode.
+
+## 🧮 How It Works
 
 The checker awards one point for each condition met:
 
 | Condition | Point |
-|---|---:|
+| --- | ---: |
 | At least 8 characters | 1 |
 | At least 12 characters | 1 |
 | Contains lowercase and uppercase letters | 1 |
@@ -28,7 +67,7 @@ The checker awards one point for each condition met:
 The total score maps to the following levels:
 
 | Score | Strength |
-|---:|---|
+| ---: | --- |
 | 1 | Very weak |
 | 2 | Weak |
 | 3 | Fair |
@@ -37,62 +76,33 @@ The total score maps to the following levels:
 
 An empty input has no strength rating. A non-empty password that meets none of the conditions is assigned the lowest level.
 
-## Estimated Cracking Time
+### ⏱️ Cracking-Time Estimate
 
-The displayed estimate uses a simplified calculation:
+The estimate uses a simplified calculation:
 
-1. Builds an assumed character pool based on the character types present:
+1. Builds an assumed character pool from the character types present:
    - Lowercase letters: 26 characters
    - Uppercase letters: 26 characters
    - Digits: 10 characters
    - Special characters: 33 characters
-2. Estimates the number of guesses as half of the possible combinations:
+2. Estimates guesses as half of the possible combinations:
 
-   `pool size ^ password length / 2`
+   ```text
+   character pool size ^ password length / 2
+   ```
 
 3. Divides the estimated guesses by an assumed rate of 10 billion guesses per second.
 4. Displays the result as a readable duration.
 
-**Important:** This is an illustrative estimate, not a security guarantee. Actual cracking time depends on password hashing algorithms, hardware, attack methods, rate limits, and password predictability. The estimate does not account for dictionary attacks, common passwords, or compromised credentials.
+## 🛠️ Technologies Used
 
-## Technologies
-
-- **HTML5** — Page structure and password input.
-- **CSS3** — Layout, styling, responsive sizing, and strength indicator.
-- **Vanilla JavaScript** — Password evaluation, visibility toggle, and cracking-time estimation.
-- **GitHub Pages** — Application deployment.
-
-## Getting Started
-
-No build step or package installation is required.
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/itzyongan/itzyongan.github.io.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
-cd itzyongan.github.io/password-strength-checker
-```
-
-### 3. Run the application
-
-Open `index.html` directly in your browser.
-
-Alternatively, start a local development server:
-
-```bash
-python -m http.server 8000 --directory ..
-```
-
-Visit:
-
-```text
-http://localhost:8000/password-strength-checker/
-```
+| Technology | Purpose |
+| --- | --- |
+| HTML5 | Application structure and password input |
+| CSS3 | Styling, responsive layout, and themes |
+| JavaScript | Strength evaluation, visibility toggle, and time estimate |
+| LocalStorage | Persistent theme preference |
+| GitHub Pages | Application deployment |
 
 ## Add to Home Screen
 
@@ -103,23 +113,40 @@ Open the [app](https://itzyongan.github.io/password-strength-checker/) in your m
 
 The shortcut opens the hosted page using the app's full name and icon. Keep `sw.js` at its existing URL when publishing so older browsers can remove this app's previous offline cache and registration.
 
-## Privacy
+## 🔒 Privacy
 
-Password-strength checks and cracking-time calculations are performed locally in the browser using JavaScript. The application code does not send entered passwords to a backend or API.
+Password-strength checks and cracking-time calculations happen locally in your browser.
 
-The interface uses system fonts. The app never transmits, logs, or saves password input. Only the theme preference is written to local storage.
+- No account is required.
+- No analytics or tracking scripts are used.
+- No backend or external API receives the password.
+- Password input is not logged or saved by the application.
+- Only the theme preference is stored in localStorage.
 
-For sensitive accounts, use a trusted password manager to generate and store unique passwords. Do not treat a strength score or cracking-time estimate as proof that a password is secure.
+## 🤝 Contributing
 
-## Contributing
-
-Contributions and suggestions are welcome!
+Suggestions, bug reports, and contributions are welcome!
 
 1. Fork this repository.
 2. Create a feature branch.
 3. Make and test your changes.
-4. Submit a pull request describing your improvements.
+4. Commit and push your branch.
+5. Open a pull request describing your improvements.
 
-## License
+## ⚠️ Disclaimer
+
+The strength rating and cracking-time estimate are illustrative only and are not a security guarantee. The estimate relies on simplified assumptions and does not account for password predictability, dictionary attacks, compromised credentials, password-hashing algorithms, hardware, or attack methods.
+
+For sensitive accounts, use a trusted password manager to generate and store unique passwords. Do not treat a strength score or time estimate as proof that a password is secure.
+
+## 👤 Author
+
+Developed by [itzyongan](https://github.com/itzyongan).
+
+## 📄 License
 
 No license is currently specified in this repository. Unless a license is added, the code should not be assumed to be available for unrestricted reuse.
+
+---
+
+**Made with ❤️ for safer password habits.**

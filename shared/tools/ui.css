@@ -160,7 +160,7 @@ input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--fo
   width: min(322px, calc(100vw - 40px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
   max-height: calc(100dvh - 80px - env(safe-area-inset-top, 0px));
   /* Portfolio palette with Fluent shadow16 */
-  --link: #8a1fe0;
+  --link: #9f00ff;
   padding: 5px 16px 10px;
   border: 1px solid transparent;
   border-radius: 4px;
@@ -170,7 +170,6 @@ input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--fo
   font: 12px/16px "Segoe UI", sans-serif;
 }
 :root[data-theme="dark"] #tools-panel {
-  --link: #c07bff;
   background: #18191e;
   color: var(--text);
   box-shadow: 0 0 2px rgba(0,0,0,.24), 0 8px 16px rgba(0,0,0,.28);

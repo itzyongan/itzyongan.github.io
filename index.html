@@ -518,7 +518,7 @@
           <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
           <div class="btns">
             <a class="btn p" href="https://itzyongan.github.io/password-strength-checker/" target="_blank" rel="noopener">Live site</a>
-            <a class="btn" href="https://github.com/itzyongan/password-strength-checker" target="_blank" rel="noopener">Repository</a>
+            <a class="btn" data-fixed-repo href="https://github.com/itzyongan/itzyongan.github.io/tree/main/password-strength-checker" target="_blank" rel="noopener">Repository</a>
           </div>
         </div>
         <div class="feature" data-repo-id="1453737358">
@@ -545,7 +545,7 @@
           <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
           <div class="btns">
             <a class="btn p" href="https://itzyongan.github.io/sugar-calculator/" target="_blank" rel="noopener">Live site</a>
-            <a class="btn" href="https://github.com/itzyongan/sugar-calculator" target="_blank" rel="noopener">Repository</a>
+            <a class="btn" data-fixed-repo href="https://github.com/itzyongan/itzyongan.github.io/tree/main/sugar-calculator" target="_blank" rel="noopener">Repository</a>
           </div>
         </div>
       </div>
@@ -899,7 +899,7 @@
 
       function render(data) {
         if (!data.html_url?.startsWith('https://github.com/')) return;
-        repo.href = data.html_url;
+        if (!repo.hasAttribute('data-fixed-repo')) repo.href = data.html_url;
         const count = data.stargazers_count;
         if (Number.isInteger(count)) {
           card.dataset.stars = count;

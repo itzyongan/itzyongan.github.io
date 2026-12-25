@@ -19,128 +19,14 @@
   <meta property="og:description" content="Check password strength and see an estimated cracking time in your browser.">
   <meta property="og:url" content="https://itzyongan.github.io/password-strength-checker/">
 
-<script>
-  document.documentElement.dataset.theme =
-    window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-</script>
-
+  <script src="../shared/tools/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/tools/ui.css">
 <style>
-
-  /* Light (default) */
-  :root {
-    color-scheme: light;
-    --bg: #ffffff;
-    --text: #111111;
-    --surface: #ffffff;
-    --border: #e4e4e7;
-    --border-strong: #c4c4cc;
-    --focus-ring: rgba(0,0,0,.06);
-    --placeholder: #a1a1aa;
-    --icon: #71717a;
-    --icon-hover: #111111;
-    --icon-hover-bg: #f4f4f5;
-    --track: #ececef;
-    --idle: #d4d4d8;
-    --muted: #71717a;
-    --card-border: #e4e4e7;
-    --card-shadow: 0 1px 2px rgba(0,0,0,.04);
-  }
-
-  /* Dark (original look) */
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #000000;
-    --text: #ffffff;
-    --surface: #0c0c0c;
-    --border: #222222;
-    --border-strong: #444444;
-    --focus-ring: rgba(255,255,255,.05);
-    --placeholder: #555555;
-    --icon: #666666;
-    --icon-hover: #ffffff;
-    --icon-hover-bg: #1a1a1a;
-    --track: #161616;
-    --idle: #444444;
-    --muted: #777777;
-    --card-border: #252525;
-    --card-shadow: none;
-  }
-
-  html, body { touch-action: manipulation; height: 100%; margin: 0; background: var(--bg); }
-
-  body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    font-family: system-ui;
-    color: var(--text);
-    transition: background .25s, color .25s;
-  }
-
-  h1, input, button, #label, #crack-time {
-    font-family: system-ui;
-  }
-
-  h1 {
-    margin: 0 0 28px;
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    text-align: center;
-  }
-
-  /* Theme toggle, top right */
-  #theme-toggle {
-    position: fixed;
-    top: calc(16px + env(safe-area-inset-top, 0px));
-    right: calc(16px + env(safe-area-inset-right, 0px));
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    padding: 0;
-    color: var(--icon);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    cursor: pointer;
-    transition: color .2s, background .2s, border-color .2s;
-  }
-  #theme-toggle:hover { color: var(--icon-hover); border-color: var(--border-strong); }
-  #theme-toggle:focus-visible, #toggle:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  #theme-toggle svg {
-    width: 20px; height: 20px;
-    fill: none; stroke: currentColor; stroke-width: 1.8;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-  /* Show the icon of the mode you'll switch to */
-  #theme-toggle .sun { display: none; }
-  :root[data-theme="dark"] #theme-toggle .sun { display: block; }
-  :root[data-theme="dark"] #theme-toggle .moon { display: none; }
-
-  .field { position: relative; width: min(380px, 85vw); }
-
-  input {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 16px 52px 16px 18px;
-    font-size: 17px;
-    font-weight: 400;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    outline: none;
-    box-shadow: var(--card-shadow);
-    transition: border-color .2s, box-shadow .2s, background .25s, color .25s;
-  }
-
-  input::placeholder { color: var(--placeholder); }
-  input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--focus-ring); }
+  .field { position: relative; }
+  #pw { padding-right: 52px; }
 
   #toggle {
     position: absolute;
@@ -173,7 +59,7 @@
   #toggle.on .off { display: block; }
 
   #bar {
-    width: min(380px, 85vw);
+    width: 100%;
     height: 4px;
     margin-top: 14px;
     background: var(--track);
@@ -191,32 +77,13 @@
   }
 
   #label {
+    text-align: center;
     margin-top: 12px;
     height: 20px;
     font-size: 14px;
     font-weight: 400;
     color: var(--muted);
     letter-spacing: .01em;
-  }
-
-  /* Estimated cracking time */
-  #crack-time {
-    width: min(380px, 85vw);
-    box-sizing: border-box;
-    margin-top: 18px;
-    padding: 17px 20px;
-    background: var(--surface);
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    box-shadow: var(--card-shadow);
-    text-align: center;
-    color: var(--text);
-    font-size: 23px;
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: -0.5px;
-    overflow-wrap: anywhere;
-    transition: border-color .25s, color .25s, background .25s;
   }
 
   #crack-time::before {
@@ -228,11 +95,8 @@
     font-weight: 600;
     letter-spacing: 1.2px;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
 </style>
+  <script defer src="../shared/tools/launcher.js"></script>
 </head>
 
 <body>
@@ -245,32 +109,34 @@
     </svg>
   </button>
 
-  <h1>Password Strength Checker</h1>
+  <main class="tool">
+    <h1>Password Strength Checker</h1>
 
-  <div class="field">
-    <input id="pw" type="password" placeholder="Type a password" autocomplete="off" spellcheck="false" autofocus>
+    <div class="field">
+      <input id="pw" aria-label="Password" type="password" placeholder="Type a password" autocomplete="off" spellcheck="false" autofocus>
 
-    <button id="toggle" type="button" aria-label="Show password">
-      <svg class="eye" viewBox="0 0 24 24">
-        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
-        <circle cx="12" cy="12" r="3"/>
-      </svg>
+      <button id="toggle" type="button" aria-label="Show password">
+        <svg class="eye" viewBox="0 0 24 24">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
 
-      <svg class="off" viewBox="0 0 24 24">
-        <path d="M3 3l18 18"/>
-        <path d="M10.6 6.1A10.7 10.7 0 0112 6c6.4 0 10 6 10 6a17 17 0 01-3.2 3.9M6.6 7.6A16.6 16.6 0 002 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1"/>
-        <path d="M9.9 9.9a3 3 0 004.2 4.2"/>
-      </svg>
-    </button>
-  </div>
+        <svg class="off" viewBox="0 0 24 24">
+          <path d="M3 3l18 18"/>
+          <path d="M10.6 6.1A10.7 10.7 0 0112 6c6.4 0 10 6 10 6a17 17 0 01-3.2 3.9M6.6 7.6A16.6 16.6 0 002 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1"/>
+          <path d="M9.9 9.9a3 3 0 004.2 4.2"/>
+        </svg>
+      </button>
+    </div>
 
-  <div id="bar">
-    <div id="fill"></div>
-  </div>
+    <div id="bar">
+      <div id="fill"></div>
+    </div>
 
-  <div id="label"></div>
+    <div id="label"></div>
 
-  <div id="crack-time">—</div>
+    <div id="crack-time" class="result">—</div>
+  </main>
 
 <script>
   const root = document.documentElement;
@@ -279,7 +145,6 @@
   const label = document.getElementById('label');
   const toggle = document.getElementById('toggle');
   const crackTime = document.getElementById('crack-time');
-  const themeToggle = document.getElementById('theme-toggle');
 
   // [text, width, dark-mode color, light-mode color]
   const levels = [
@@ -351,45 +216,8 @@
     pw.focus({ preventScroll: true });
   });
 
-  function syncThemeLabel() {
-    const dark = root.dataset.theme === 'dark';
-    themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-
-  themeToggle.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    syncThemeLabel();
-    render();
-  });
-
-  // If the user hasn't picked a theme manually, follow OS changes live
-  if (window.matchMedia) {
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-      let saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (err) {}
-      if (saved === 'dark' || saved === 'light') return;
-      root.dataset.theme = e.matches ? 'dark' : 'light';
-      syncThemeLabel();
-      render();
-    });
-  }
-
-  syncThemeLabel();
+  document.addEventListener('themechange', render);
   render();
-
-  // Storage can require starting another process on a cold mobile launch.
-  requestAnimationFrame(() => setTimeout(() => {
-    let saved;
-    try { saved = localStorage.getItem('theme'); } catch { return; }
-    if ((saved === 'light' || saved === 'dark') && saved !== root.dataset.theme) {
-      root.dataset.theme = saved;
-      syncThemeLabel();
-      render();
-    }
-  }, 0));
 </script>
-
 </body>
 </html>

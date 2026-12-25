@@ -20,105 +20,12 @@
 <meta property="og:url" content="https://itzyongan.github.io/sugar-calculator/">
 <meta name="claude:search" content="A light and dark themed sugar calculator for drinks and food. Type the grams of sugar per 100 ml or 100 g and the amount to see total sugar and teaspoons. Separate Male and Female warnings show when the daily added sugar limit is exceeded. Also known as a sugar intake checker.">
 
-<script>
-  document.documentElement.dataset.theme =
-    window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-</script>
-
+  <script src="../shared/tools/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/tools/ui.css">
 <style>
-  /* Light (default) */
-  :root {
-    color-scheme: light;
-    --bg: #ffffff;
-    --text: #111111;
-    --surface: #ffffff;
-    --border: #e4e4e7;
-    --border-strong: #c4c4cc;
-    --focus-ring: rgba(0,0,0,.06);
-    --placeholder: #a1a1aa;
-    --icon: #71717a;
-    --icon-hover: #111111;
-    --muted: #71717a;
-    --card-border: #e4e4e7;
-    --card-shadow: 0 1px 2px rgba(0,0,0,.04);
-    --ok: #1f9d41; --ok-line: rgba(31,157,65,.4);
-    --bad: #d92d3a; --bad-line: rgba(217,45,58,.45); --bad-bg: #fdecee;
-  }
-
-  /* Dark (original look) */
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #000000;
-    --text: #ffffff;
-    --surface: #0c0c0c;
-    --border: #222222;
-    --border-strong: #444444;
-    --focus-ring: rgba(255,255,255,.05);
-    --placeholder: #555555;
-    --icon: #666666;
-    --icon-hover: #ffffff;
-    --muted: #777777;
-    --card-border: #252525;
-    --card-shadow: none;
-    --ok: #30d158; --ok-line: rgba(48,209,88,.4);
-    --bad: #e5484d; --bad-line: rgba(229,72,77,.5); --bad-bg: #1a0b0c;
-  }
-
-  html, body { touch-action: manipulation; min-height: 100%; margin: 0; background: var(--bg); }
-
-  body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    min-height: 100vh;
-    padding: calc(24px + env(safe-area-inset-top, 0px)) 0 calc(24px + env(safe-area-inset-bottom, 0px));
-    font-family: system-ui;
-    color: var(--text);
-    transition: background .25s, color .25s;
-  }
-
-  h1, input, button { font-family: inherit; }
-
-  h1 {
-    margin: 0 0 28px;
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    text-align: center;
-  }
-
-  /* Theme toggle, top right */
-  #theme-toggle {
-    position: fixed;
-    top: calc(16px + env(safe-area-inset-top, 0px));
-    right: calc(16px + env(safe-area-inset-right, 0px));
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    padding: 0;
-    color: var(--icon);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    cursor: pointer;
-    transition: color .2s, background .2s, border-color .2s;
-  }
-  #theme-toggle:hover { color: var(--icon-hover); border-color: var(--border-strong); }
-  #theme-toggle:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  #theme-toggle svg {
-    width: 20px; height: 20px;
-    fill: none; stroke: currentColor; stroke-width: 1.8;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-  /* Show the icon of the mode you'll switch to */
-  #theme-toggle .sun { display: none; }
-  :root[data-theme="dark"] #theme-toggle .sun { display: block; }
-  :root[data-theme="dark"] #theme-toggle .moon { display: none; }
-
-  .wrap { width: min(380px, 85vw); }
   .row { display: flex; gap: 10px; }
   .row > div { flex: 1; min-width: 0; }
 
@@ -146,36 +53,6 @@
     text-transform: uppercase;
   }
 
-  input {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 16px 18px;
-    font-size: 17px;
-    font-weight: 400;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    outline: none;
-    box-shadow: var(--card-shadow);
-    transition: border-color .2s, box-shadow .2s, background .25s, color .25s;
-  }
-  input::placeholder { color: var(--placeholder); }
-  input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--focus-ring); }
-
-  #total {
-    margin-top: 18px;
-    padding: 17px 20px;
-    background: var(--surface);
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    box-shadow: var(--card-shadow);
-    text-align: center;
-    font-size: 23px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    transition: background .25s, border-color .25s;
-  }
   #total small {
     display: block;
     margin-bottom: 9px;
@@ -203,11 +80,8 @@
   .warn.ok b { color: var(--ok); }
   .warn.bad { border-color: var(--bad-line); background: var(--bad-bg); }
   .warn.bad b { color: var(--bad); }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
 </style>
+  <script defer src="../shared/tools/launcher.js"></script>
 </head>
 <body>
 
@@ -219,9 +93,9 @@
     </svg>
   </button>
 
-  <h1>Sugar Calculator</h1>
+  <main class="tool">
+    <h1>Sugar Calculator</h1>
 
-  <div class="wrap">
     <fieldset class="types" aria-label="Item type">
       <label><input type="radio" name="type" value="drink" autocomplete="off" checked><span>Drink</span></label>
       <label><input type="radio" name="type" value="food" autocomplete="off"><span>Food</span></label>
@@ -238,15 +112,13 @@
       </div>
     </div>
 
-    <div id="total"><small>TOTAL SUGAR</small><span id="g">—</span></div>
+    <div id="total" class="result"><small>TOTAL SUGAR</small><span id="g">—</span></div>
 
     <div class="warn" id="male"><b>Male</b><span>Daily limit: 36 g (9 teaspoons)</span></div>
     <div class="warn" id="female"><b>Female</b><span>Daily limit: 25 g (6 teaspoons)</span></div>
-  </div>
+  </main>
 
 <script>
-  const root = document.documentElement;
-  const themeToggle = document.getElementById('theme-toggle');
   const LIMITS = { male: 36, female: 25 };
   const sugar = document.getElementById('sugar');
   const ml = document.getElementById('ml');
@@ -301,41 +173,7 @@
     });
   });
 
-  function syncThemeLabel() {
-    const dark = root.dataset.theme === 'dark';
-    themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-
-  themeToggle.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    syncThemeLabel();
-  });
-
-  // If the user hasn't picked a theme manually, follow OS changes live
-  if (window.matchMedia) {
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-      let saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (err) {}
-      if (saved === 'dark' || saved === 'light') return;
-      root.dataset.theme = e.matches ? 'dark' : 'light';
-      syncThemeLabel();
-    });
-  }
-
-  syncThemeLabel();
   update();
-
-  // Storage can require starting another process on a cold mobile launch.
-  requestAnimationFrame(() => setTimeout(() => {
-    let saved;
-    try { saved = localStorage.getItem('theme'); } catch { return; }
-    if ((saved === 'light' || saved === 'dark') && saved !== root.dataset.theme) {
-      root.dataset.theme = saved;
-      syncThemeLabel();
-    }
-  }, 0));
 </script>
 </body>
 </html>

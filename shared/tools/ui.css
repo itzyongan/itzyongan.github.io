@@ -160,7 +160,8 @@ input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--fo
   width: min(322px, calc(100vw - 40px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
   max-height: calc(100dvh - 80px - env(safe-area-inset-top, 0px));
   /* Portfolio palette with Fluent shadow16 */
-  --link: #9f00ff;
+  --purple: #9F00FF;
+  --link: var(--purple);
   padding: 5px 16px 10px;
   border: 1px solid transparent;
   border-radius: 4px;
@@ -170,6 +171,7 @@ input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--fo
   font: 12px/16px "Segoe UI", sans-serif;
 }
 :root[data-theme="dark"] #tools-panel {
+  --link: color-mix(in srgb, var(--purple) 65%, white);
   background: #18191e;
   color: var(--text);
   box-shadow: 0 0 2px rgba(0,0,0,.24), 0 8px 16px rgba(0,0,0,.28);
@@ -193,6 +195,7 @@ input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--fo
   color: var(--link);
   text-decoration: none;
 }
+#tools-panel :is(header, footer) a { font-weight: 600; }
 #tools-panel .tool-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -213,5 +216,6 @@ input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--fo
 #tools-panel :is(header, footer) a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 1px; }
 #tools-panel a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 @media (max-width: 361px) {
-  #tools-panel .tool-links { grid-template-columns: 1fr; }
+  #tools-panel :is(header, footer) a { font-weight: 600; }
+#tools-panel .tool-links { grid-template-columns: 1fr; }
 }

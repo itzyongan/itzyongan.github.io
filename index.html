@@ -506,7 +506,7 @@
         <div class="feature" data-repo-id="647143494">
           <h3>Asia PvP Server List</h3>
           <p>1.9+ Asia Minecraft PvP Servers. Game modes include duels and free-for-all, with all popular kits, including Swords, Crystals, Netherite, Boxing, and more!</p>
-          <div class="chips"><span class="chip">Astro</span><span class="chip">TypeScript</span><span class="chip">CSS</span></div>
+          <div class="chips"><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">PLpgSQL</span><span class="chip">CSS</span><span class="chip">Astro</span></div>
           <div class="btns">
             <a class="btn p" href="https://asia.minecraft.pe/" target="_blank" rel="noopener">Live site</a>
             <a class="btn" href="https://github.com/itzyongan/asia-pvp-server-list" target="_blank" rel="noopener">Repository</a>
@@ -515,7 +515,7 @@
         <div class="feature" data-repo-id="1513879513">
           <h3>Everyday</h3>
           <p>Check password strength, generate passwords and calculate sugar per serving in your browser.</p>
-          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">CSS</span><span class="chip">HTML</span></div>
           <div class="btns">
             <a class="btn p" href="https://everydayx.pages.dev/" target="_blank" rel="noopener">Live site</a>
             <a class="btn" href="https://github.com/itzyongan/Everyday" target="_blank" rel="noopener">Repository</a>
@@ -524,7 +524,7 @@
         <div class="feature" data-repo-id="1453737358">
           <h3>Angkor to Antarctica</h3>
           <p>A Cambodian Gen Z expedition to the geographic South Pole. Taking Cambodia from Angkor to Antarctica through youth ambition, environmental awareness, cultural exchange, and an extraordinary 111 km journey.</p>
-          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+          <div class="chips"><span class="chip">HTML</span></div>
           <div class="btns">
             <a class="btn p" href="https://angkortoantarctica.live/" target="_blank" rel="noopener">Live site</a>
             <a class="btn" href="https://github.com/itzyongan/angkortoantarctica" target="_blank" rel="noopener">Repository</a>
@@ -533,7 +533,7 @@
         <div class="feature" data-repo-id="1461583300">
           <h3>SmartRoute AI</h3>
           <p>An intelligent trip planner for Cambodia. Plan routes, estimate travel costs and vehicle range, and discover fuel stations and EV charging points — all in one platform.</p>
-          <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span></div>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">CSS</span><span class="chip">HTML</span></div>
           <div class="btns">
             <a class="btn p" href="https://smartroute-dev.vercel.app" target="_blank" rel="noopener">Live site</a>
             <a class="btn" href="https://github.com/OengDida/SmartRoute-AI" target="_blank" rel="noopener">Repository</a>
@@ -873,9 +873,46 @@
     // GitHub repository IDs stay the same across renames and transfers.
     const projectGrid = document.querySelector('#projects .projects');
     const refreshInterval = 10 * 60 * 1000;
+    function renderLanguages(container, languages) {
+      const entries = Object.entries(languages).sort((a, b) => b[1] - a[1]);
+      container.replaceChildren(...entries.map(([name]) => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = name;
+        return chip;
+      }));
+      container.style.display = entries.length ? '' : 'none';
+    }
+
     const refreshers = Array.from(projectGrid.children, (card) => {
       const id = card.dataset.repoId;
       const key = 'project-metadata:' + id;
+      const languageKey = 'project-languages:' + id;
+      const languages = card.querySelector('.chips');
+
+      let languageCheck = 0;
+      async function refreshLanguages() {
+        if (Date.now() - languageCheck < refreshInterval) return;
+        try {
+          const cached = JSON.parse(localStorage.getItem(languageKey));
+          if (cached?.updated > languageCheck) {
+            renderLanguages(languages, cached.languages);
+            languageCheck = cached.updated;
+            if (Date.now() - languageCheck < refreshInterval) return;
+          }
+        } catch { /* Storage is optional. */ }
+        languageCheck = Date.now();
+        try {
+          const response = await fetch('https://api.github.com/repositories/' + id + '/languages', {
+            signal: AbortSignal.timeout(10000)
+          });
+          if (!response.ok) return;
+          const data = { languages: await response.json(), updated: languageCheck };
+          renderLanguages(languages, data.languages);
+          localStorage.setItem(languageKey, JSON.stringify(data));
+        } catch { /* Keep the last available breakdown. */ }
+      }
+
       const live = card.querySelector('.btn.p');
       const repo = card.querySelector('.btn:not(.p)');
       const description = card.querySelector('p');
@@ -910,6 +947,7 @@
       let updated = 0;
       let lastAttempt = 0;
       return async () => {
+        void refreshLanguages();
         try {
           const cached = JSON.parse(localStorage.getItem(key));
           if (cached && cached.updated > updated) {

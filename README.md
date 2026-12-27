@@ -62,7 +62,7 @@ The homepage requires no package installation or build step.
 
 Each project card includes a description and links in the HTML so visitors can browse the projects even when GitHub is unavailable.
 
-The page uses each card's `data-repo-id` to request public repository details from the GitHub API. It updates the description, star count, and links, then saves the results locally for future visits.
+The page uses each card's `data-repo-id` to request public repository details from the GitHub API. Each card displays the description, star count, links and language tags ordered by code size as reported by GitHub. The browser caches results for 10 minutes and keeps the last available tags if GitHub is unreachable.
 
 ### 🌗 Light and Dark Mode
 

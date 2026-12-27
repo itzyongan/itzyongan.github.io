@@ -9,7 +9,7 @@
 
 I'm Yong An Hong, a cybersecurity student at the American University of Phnom Penh. My portfolio brings together the projects I build, the tools I use, and ways to get in touch.
 
-I built the homepage with HTML, CSS, and vanilla JavaScript. The markup, styles, and scripts are all in [index.html](./index.html).
+I built the homepage with HTML, CSS, and vanilla JavaScript. The homepage runs directly from [index.html](./index.html) without a build step.
 
 ## ✨ Features
 
@@ -46,6 +46,26 @@ You'll need Git to clone the repository, Python 3 to run the local server, and a
 3. Open [the local portfolio](http://127.0.0.1:8000/) in your browser.
 
 The homepage requires no package installation or build step.
+
+## 📁 Project Structure
+
+```text
+itzyongan.github.io/
+├── assets/
+│   ├── css/style.css       # Layout, themes and responsive styles
+│   ├── icons/              # Favicon and GitHub star icon
+│   └── js/
+│       ├── app.js          # Navigation, theme controls and interactions
+│       └── projects.js     # GitHub data, language tags, caching and sorting
+├── index.html              # Page content, metadata and initial theme
+├── package.json            # Local development command
+├── package-lock.json
+├── README.md
+├── robots.txt
+└── sitemap.xml
+```
+
+The Google verification file stays at the site root.
 
 ## 📂 Featured Projects
 

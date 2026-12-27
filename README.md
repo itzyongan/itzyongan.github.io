@@ -52,10 +52,9 @@ The homepage requires no package installation or build step.
 | Project | What you can do |
 | --- | --- |
 | [Asia PvP Server List](https://asia.minecraft.pe/) | Browse Minecraft PvP servers in Asia by game mode and kit. |
-| [Password Strength Checker](https://itzyongan.github.io/password-strength-checker/) | Check password complexity and see an estimated cracking time. |
+| [Everyday](https://everydayx.pages.dev/) | Check password strength and calculate sugar per serving. |
 | [Angkor to Antarctica](https://angkortoantarctica.live/) | Learn about a Cambodian youth expedition to the South Pole. |
 | [SmartRoute AI](https://smartroute-dev.vercel.app) | Plan trips in Cambodia, estimate costs, and find fuel or charging stations. |
-| [Sugar Calculator](https://itzyongan.github.io/sugar-calculator/) | Convert sugar content into teaspoons and compare it with daily limits. |
 
 ## ⚙️ How It Works
 
